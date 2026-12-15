@@ -4,376 +4,355 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>แบบทดสอบกลางภาค วิชาเทคนิคคอนกรีต (20106-2021)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --success: #15803d;
-      --success-bg: #f0fdf4;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: "Sarabun", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 920px;
-      margin: 24px auto;
-      padding: 0 16px 48px;
-    }
-    .header-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 22px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .title-group h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      color: var(--primary);
-    }
-    .title-group p {
-      margin: 4px 0 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-    .nav-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: #eff6ff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-    }
-    .badge.warn {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: #fecaca;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-    input[type="text"], input[type="password"] {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.98rem;
-      font-family: inherit;
-    }
-    input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
-    }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      font-family: inherit;
-      transition: background 0.15s ease, opacity 0.15s ease;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .btn-secondary:hover { background: #cbd5e1; }
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-    .question-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: #fff;
-    }
-    .question-title {
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .option-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
-    .option-row:hover {
-      background: #f8fafc;
-      border-color: #e2e8f0;
-    }
-    .option-row input {
-      margin: 0;
-      cursor: pointer;
-    }
-    .alert-box {
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-    }
-    .alert-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-    .alert-success {
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #bbf7d0;
-    }
-    .alert-info {
-      background: #eff6ff;
-      color: #1e3a8a;
-      border: 1px solid #bfdbfe;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    th, td {
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-    }
-    .table-wrap {
-      overflow-x: auto;
-    }
-    .hidden { display: none !important; }
-    .sticky-top-bar {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .link-box {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .link-box input {
-      flex: 1;
-      min-width: 240px;
-      background: #f8fafc;
+      font-family: "Noto Sans Thai", "Inter", system-ui, -apple-system, sans-serif;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="header-bar">
-      <div class="title-group">
-        <h1>แบบทดสอบกลางภาค วิชาเทคนิคคอนกรีต (20106-2021)</h1>
-        <p>ข้อสอบปรนัย 50 ข้อ • ระบบส่งคะแนนและบันทึกการสลับหน้าจอไปยังผู้สอน</p>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="btn-secondary" id="goExamBtn">หน้าสอบนักเรียน (#exam)</button>
-        <button type="button" class="btn-secondary" id="goTeacherBtn">หน้าครูดูคะแนน (#teacher)</button>
-      </div>
-    </div>
-
-    <!-- ================= STUDENT VIEW ================= -->
-    <section id="studentView">
-      <div id="studentLoginCard" class="card">
-        <h2>ลงทะเบียนเข้าทำแบบทดสอบ</h2>
-        <div class="alert-info alert-box">
-          <strong>กติกาการสอบ:</strong> กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ครบถ้วน เมื่อเริ่มสอบระบบจะนับจำนวนครั้งที่สลับแท็บหรือออกจากหน้าต่างสอบ และเมื่อกดส่งคำตอบ ระบบจะส่งคะแนนและบันทึกพฤติกรรมการสอบให้ครูผู้สอนโดยตรง (นักเรียนจะเห็นเฉพาะใบยืนยันการส่งข้อสอบ)
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-6 pb-16">
+    <!-- Top Header -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 mb-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 mb-2">
+          <span>รหัสวิชา 20106-2021</span>
+          <span>•</span>
+          <span>50 ข้อ (50 คะแนน)</span>
         </div>
-        <div class="grid-2">
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+          แบบทดสอบกลางภาค วิชาเทคนิคคอนกรีต
+        </h1>
+        <p class="text-sm text-slate-500 mt-1">
+          ซิงก์ผลคะแนนและบันทึกการสลับหน้าจอข้ามอุปกรณ์อัตโนมัติ ไม่ต้องตั้งค่าชีตภายนอก
+        </p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="goExamBtn"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer"
+        >
+          หน้าสอบนักเรียน (#exam)
+        </button>
+        <button
+          type="button"
+          id="goTeacherBtn"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300 transition cursor-pointer"
+        >
+          หน้าครูดูคะแนน (#teacher)
+        </button>
+      </nav>
+    </header>
+
+    <!-- ================= STUDENT VIEW (#exam) ================= -->
+    <main id="studentView" class="space-y-5">
+      <!-- Registration Card -->
+      <section id="studentLoginCard" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">ลงทะเบียนเข้าทำแบบทดสอบ</h2>
+        <div class="bg-blue-50 border border-blue-200 text-blue-900 rounded-xl p-4 text-sm leading-relaxed mb-5">
+          <p class="font-semibold mb-1">คำชี้แจงและการป้องกันการทุจริต:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ถูกต้องครบถ้วนก่อนเริ่มทำข้อสอบ</li>
+            <li>ระบบจะตรวจจับและนับจำนวนครั้งเมื่อมีการสลับแท็บ ย่อหน้าต่าง หรือออกจากหน้าจอสอบ พร้อมบันทึกเวลาและสาเหตุส่งให้ครูผู้สอน</li>
+            <li>เมื่อกดส่งคำตอบ ระบบจะตรวจคะแนนอัตโนมัติและส่งข้อมูลขึ้นระบบกลางเพื่อให้ครูเปิดดูได้จากทุกเครื่อง โดยนักเรียนจะเห็นเฉพาะใบยืนยันการส่งข้อสอบ</li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="studentIdInput">รหัสนักศึกษา</label>
-            <input type="text" id="studentIdInput" placeholder="เช่น 66201060001" autocomplete="off" />
+            <label for="studentIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              รหัสนักศึกษา
+            </label>
+            <input
+              type="text"
+              id="studentIdInput"
+              placeholder="เช่น 66201060001"
+              autocomplete="off"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
           </div>
           <div>
-            <label for="studentNameInput">ชื่อ - นามสกุล</label>
-            <input type="text" id="studentNameInput" placeholder="เช่น นายสมชาย ใจดี" autocomplete="off" />
+            <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              ชื่อ - นามสกุล
+            </label>
+            <input
+              type="text"
+              id="studentNameInput"
+              placeholder="เช่น นายสมชาย ใจดี"
+              autocomplete="off"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
           </div>
         </div>
 
-        <div style="margin-top: 14px;">
-          <label for="sheetsUrlStudentInput">ลิงก์ Google Apps Script Web App (หากครูตั้งค่าไว้สำหรับรับคะแนนรวม)</label>
-          <input type="text" id="sheetsUrlStudentInput" placeholder="https://script.google.com/macros/s/.../exec (เว้นว่างได้หากไม่ใช้)" />
+        <div id="loginError" class="hidden mt-4 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+        <div class="mt-6">
+          <button
+            type="button"
+            id="startExamBtn"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-700 transition shadow-sm cursor-pointer"
+          >
+            เริ่มทำแบบทดสอบ (50 ข้อ)
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Exam Area -->
+      <section id="examArea" class="hidden space-y-4">
+        <div class="sticky top-2 z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="activeStudentLabel" class="font-bold text-slate-900 text-sm sm:text-base"></span>
+            <span
+              id="answeredCountBadge"
+              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200"
+            >
+              ตอบแล้ว 0 / 50 ข้อ
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              id="violationBadge"
+              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200"
+            >
+              สลับหน้าจอ: 0 ครั้ง
+            </span>
+            <button
+              type="button"
+              id="submitExamBtn"
+              class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer"
+            >
+              ส่งคำตอบ
+            </button>
+          </div>
         </div>
 
-        <div id="loginError" class="alert-box alert-danger hidden" style="margin-top: 12px;"></div>
+        <div id="violationNotice" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-sm font-medium"></div>
 
-        <div style="margin-top: 16px;">
-          <button type="button" class="btn-primary" id="startExamBtn">เริ่มทำแบบทดสอบ (50 ข้อ)</button>
+        <div id="questionsContainer" class="space-y-3.5"></div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm">
+          <p class="text-sm text-slate-600">
+            ตรวจสอบคำตอบให้ครบถ้วนก่อนกดยืนยัน เมื่อส่งแล้วระบบจะบันทึกและซิงก์ผลไปยังผู้สอนทันที
+          </p>
+          <button
+            type="button"
+            id="submitExamBottomBtn"
+            class="px-6 py-3 rounded-xl font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shrink-0 cursor-pointer"
+          >
+            ยืนยันและส่งคำตอบ
+          </button>
         </div>
+      </section>
+
+      <!-- Submission Receipt Card (No score or answer key shown to student) -->
+      <section id="receiptCard" class="hidden bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-4">
+        <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-4">
+          <h2 class="text-lg sm:text-xl font-bold text-emerald-800">ส่งคำตอบเรียบร้อยแล้ว</h2>
+          <p class="text-sm mt-1">
+            ระบบได้บันทึกคำตอบและส่งข้อมูลไปยังผู้สอนเรียบร้อยแล้ว (คะแนนและเฉลยจะแสดงเฉพาะในระบบของผู้สอน)
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div><span class="font-semibold text-slate-700">รหัสนักศึกษา:</span> <span id="receiptId" class="text-slate-900"></span></div>
+          <div><span class="font-semibold text-slate-700">ชื่อ - นามสกุล:</span> <span id="receiptName" class="text-slate-900"></span></div>
+          <div><span class="font-semibold text-slate-700">เวลาที่ส่ง:</span> <span id="receiptTime" class="text-slate-900"></span></div>
+          <div><span class="font-semibold text-slate-700">จำนวนข้อที่ทำ:</span> <span id="receiptAnswered" class="text-slate-900"></span></div>
+          <div><span class="font-semibold text-slate-700">จำนวนครั้งที่สลับหน้าจอ:</span> <span id="receiptViolations" class="text-slate-900"></span></div>
+          <div><span class="font-semibold text-slate-700">สถานะการซิงก์ข้อมูล:</span> <span id="receiptSyncStatus" class="font-semibold text-slate-900"></span></div>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="button"
+            id="newExamBtn"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300 transition cursor-pointer"
+          >
+            กลับหน้าลงทะเบียนสอบ
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= TEACHER VIEW (#teacher) ================= -->
+    <section id="teacherView" class="hidden space-y-5">
+      <!-- Password Gate -->
+      <div id="teacherAuthCard" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm max-w-md mx-auto">
+        <h2 class="text-xl font-bold text-slate-900 mb-1">เข้าสู่ระบบสำหรับครูผู้สอน</h2>
+        <p class="text-sm text-slate-500 mb-4">
+          กรอกรหัสผ่านเพื่อดูคะแนนรวมของนักเรียน บันทึกการสลับหน้าจอ และส่งออกไฟล์ CSV
+        </p>
+        <label for="teacherPassInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+          รหัสผ่านครูผู้สอน
+        </label>
+        <input
+          type="password"
+          id="teacherPassInput"
+          placeholder="กรอกรหัสผ่านผู้สอน"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        />
+        <div id="teacherAuthError" class="hidden mt-3 bg-red-50 border border-red-200 text-red-700 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+          รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+        </div>
+        <button
+          type="button"
+          id="teacherLoginBtn"
+          class="mt-4 w-full px-5 py-2.5 rounded-xl font-semibold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer"
+        >
+          เข้าสู่ระบบ
+        </button>
       </div>
 
-      <div id="examArea" class="hidden">
-        <div class="sticky-top-bar">
+      <!-- Teacher Dashboard -->
+      <div id="teacherDashboard" class="hidden space-y-5">
+        <!-- Shareable Links Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">ลิงก์สำหรับแชร์ใช้งาน</h2>
+              <p class="text-sm text-slate-500">
+                ส่งลิงก์นักเรียนให้นักเรียนเปิดสอบบนมือถือหรือคอมพิวเตอร์เครื่องใดก็ได้ คะแนนจะซิงก์มาที่หน้านี้โดยอัตโนมัติ
+              </p>
+            </div>
+            <span id="syncModeBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start">
+              ซิงก์ข้ามอุปกรณ์อัตโนมัติ
+            </span>
+          </div>
+
           <div>
-            <strong id="activeStudentLabel"></strong>
-            <span class="badge" id="answeredCountBadge">ตอบแล้ว 0 / 50 ข้อ</span>
-          </div>
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-            <span class="badge warn" id="violationBadge">สลับหน้าจอ: 0 ครั้ง</span>
-            <button type="button" class="btn-success" id="submitExamBtn">ส่งคำตอบ</button>
-          </div>
-        </div>
-
-        <div id="violationNotice" class="alert-box alert-danger hidden"></div>
-        <div id="questionsContainer"></div>
-
-        <div class="card" style="text-align: right;">
-          <button type="button" class="btn-success" id="submitExamBottomBtn">ยืนยันและส่งคำตอบ</button>
-        </div>
-      </div>
-
-      <div id="receiptCard" class="card hidden">
-        <div class="alert-box alert-success">
-          <h2>ส่งคำตอบเรียบร้อยแล้ว</h2>
-          <p>ระบบได้บันทึกคำตอบ คะแนน และบันทึกการสอบของคุณส่งไปยังผู้สอนเรียบร้อยแล้ว (คะแนนและเฉลยจะแสดงเฉพาะในระบบของผู้สอน)</p>
-        </div>
-        <p><strong>รหัสนักศึกษา:</strong> <span id="receiptId"></span></p>
-        <p><strong>ชื่อ - นามสกุล:</strong> <span id="receiptName"></span></p>
-        <p><strong>เวลาที่ส่ง:</strong> <span id="receiptTime"></span></p>
-        <p><strong>จำนวนข้อที่ทำ:</strong> <span id="receiptAnswered"></span></p>
-        <p><strong>จำนวนครั้งที่สลับหน้าจอ:</strong> <span id="receiptViolations"></span></p>
-        <p><strong>สถานะการส่งข้อมูลไป Google Sheets:</strong> <span id="receiptSheetsStatus"></span></p>
-      </div>
-    </section>
-
-    <!-- ================= TEACHER VIEW ================= -->
-    <section id="teacherView" class="hidden">
-      <div id="teacherAuthCard" class="card">
-        <h2>เข้าสู่ระบบสำหรับครูผู้สอน</h2>
-        <p style="color: var(--muted);">กรอกรหัสผ่านเพื่อดูคะแนนนักเรียน บันทึกการสลับหน้าจอ และส่งออกไฟล์ CSV</p>
-        <div style="max-width: 340px;">
-          <label for="teacherPassInput">รหัสผ่านครูผู้สอน (ค่าเริ่มต้น: 20106)</label>
-          <input type="password" id="teacherPassInput" placeholder="กรอกรหัสผ่าน" />
-          <div id="teacherAuthError" class="alert-box alert-danger hidden" style="margin-top: 10px;">รหัสผ่านไม่ถูกต้อง</div>
-          <div style="margin-top: 12px;">
-            <button type="button" class="btn-primary" id="teacherLoginBtn">เข้าสู่ระบบ</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="teacherDashboard" class="hidden">
-        <div class="card">
-          <h2>ลิงก์สำหรับแชร์และการตั้งค่าการรับคะแนน</h2>
-          <label>ลิงก์สำหรับนักเรียนเข้าทำข้อสอบ</label>
-          <div class="link-box">
-            <input type="text" id="studentShareLink" readonly />
-            <button type="button" class="btn-secondary" id="copyStudentLinkBtn">คัดลอกลิงก์นักเรียน</button>
-          </div>
-
-          <label style="margin-top: 12px;">ลิงก์สำหรับครูเปิดดูคะแนน</label>
-          <div class="link-box">
-            <input type="text" id="teacherShareLink" readonly />
-            <button type="button" class="btn-secondary" id="copyTeacherLinkBtn">คัดลอกลิงก์ครู</button>
-          </div>
-
-          <label style="margin-top: 14px;">Google Apps Script Web App URL (สำหรับรับคะแนนจากเครื่องนักเรียนทุกคนเข้า Google Sheets)</label>
-          <div class="link-box">
-            <input type="text" id="sheetsUrlTeacherInput" placeholder="https://script.google.com/macros/s/.../exec" />
-            <button type="button" class="btn-primary" id="saveSheetsUrlBtn">บันทึกลิงก์ชีต</button>
-          </div>
-          <div id="sheetsSaveMsg" class="alert-box alert-success hidden" style="margin-top: 10px;">บันทึก Google Apps Script URL เรียบร้อยแล้ว</div>
-        </div>
-
-        <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-            <h2 style="margin: 0;">ผลการสอบของนักเรียน (<span id="submissionCountLabel">0</span> คน)</h2>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="btn-success" id="exportCsvBtn">ส่งออกไฟล์ CSV</button>
-              <button type="button" class="btn-danger" id="clearRecordsBtn">ล้างข้อมูลในเครื่องนี้</button>
-              <button type="button" class="btn-secondary" id="teacherLogoutBtn">ออกจากระบบครู</button>
+            <label for="studentShareLink" class="block text-sm font-semibold text-slate-700 mb-1">
+              ลิงก์สำหรับนักเรียนเข้าทำข้อสอบ (#exam)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                id="studentShareLink"
+                readonly
+                class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-800"
+              />
+              <button
+                type="button"
+                id="copyStudentLinkBtn"
+                class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300 transition shrink-0 cursor-pointer"
+              >
+                คัดลอกลิงก์นักเรียน
+              </button>
             </div>
           </div>
 
-          <div class="table-wrap">
-            <table>
+          <div>
+            <label for="teacherShareLink" class="block text-sm font-semibold text-slate-700 mb-1">
+              ลิงก์สำหรับครูเปิดดูคะแนน (#teacher)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                id="teacherShareLink"
+                readonly
+                class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-800"
+              />
+              <button
+                type="button"
+                id="copyTeacherLinkBtn"
+                class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300 transition shrink-0 cursor-pointer"
+              >
+                คัดลอกลิงก์ครู
+              </button>
+            </div>
+          </div>
+
+          <div id="copyFeedback" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+        <!-- Submissions Table Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                ผลการสอบของนักเรียน (<span id="submissionCountLabel">0</span> คน)
+              </h2>
+              <p id="teacherStatusText" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                กำลังโหลดข้อมูลคะแนน...
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="refreshSyncBtn"
+                class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer"
+              >
+                รีเฟรช / ซิงก์คะแนน
+              </button>
+              <button
+                type="button"
+                id="exportCsvBtn"
+                class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer"
+              >
+                ส่งออกไฟล์ CSV
+              </button>
+              <button
+                type="button"
+                id="clearRecordsBtn"
+                class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-red-600 text-white hover:bg-red-700 transition cursor-pointer"
+              >
+                ล้างข้อมูลทั้งหมด
+              </button>
+              <button
+                type="button"
+                id="teacherLogoutBtn"
+                class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300 transition cursor-pointer"
+              >
+                ออกจากระบบครู
+              </button>
+            </div>
+          </div>
+
+          <div id="confirmClearBox" class="hidden bg-red-50 border border-red-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p class="text-sm font-semibold text-red-800">
+              ยืนยันการลบข้อมูลผลการสอบของนักเรียนทั้งหมดหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้
+            </p>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                id="confirmClearYesBtn"
+                class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-red-600 text-white hover:bg-red-700 transition cursor-pointer"
+              >
+                ยืนยันลบ
+              </button>
+              <button
+                type="button"
+                id="confirmClearNoBtn"
+                class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                ยกเลิก
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr>
-                  <th>ลำดับ</th>
-                  <th>เวลาที่ส่ง</th>
-                  <th>รหัสนักศึกษา</th>
-                  <th>ชื่อ - นามสกุล</th>
-                  <th>คะแนน</th>
-                  <th>สลับหน้าจอ</th>
-                  <th>บันทึกการแจ้งเตือน</th>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">ลำดับ</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">เวลาที่ส่ง</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">รหัสนักศึกษา</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">ชื่อ - นามสกุล</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">คะแนน (เต็ม 50)</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">สลับหน้าจอ</th>
+                  <th class="py-3 px-3 font-bold min-w-[220px]">รายละเอียดการแจ้งเตือน</th>
                 </tr>
               </thead>
-              <tbody id="submissionsTableBody">
+              <tbody id="submissionsTableBody" class="divide-y divide-slate-100">
                 <tr>
-                  <td colspan="7" style="text-align: center; color: var(--muted);">ยังไม่มีข้อมูลการส่งข้อสอบในเครื่องนี้</td>
+                  <td colspan="7" class="py-6 px-4 text-center text-slate-500">
+                    ยังไม่มีข้อมูลการส่งข้อสอบ
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -383,16 +362,25 @@
     </section>
   </div>
 
-  <script>
-    // หากต้องการฝัง Web App URL ของ Google Apps Script ถาวร ให้ใส่ลิงก์ลงในเครื่องหมายคำพูดด้านล่าง
-    const DEFAULT_SHEETS_WEBAPP_URL = "";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const STORAGE_KEYS = {
-      SUBMISSIONS: "concrete_20106_submissions_v1",
-      SHEETS_URL: "concrete_20106_sheets_url_v1",
-      TEACHER_PASS: "20106"
-    };
+    // Application constants & state
+    const TEACHER_PASS = "20106";
+    const LOCAL_STORAGE_KEY = "concrete_20106_local_submissions_v2";
+    const OPTION_LABELS = ["ก.", "ข.", "ค.", "ง."];
 
+    // All 50 multiple-choice questions for วิชาเทคนิคคอนกรีต (รหัสวิชา 20106-2021)
     const QUESTIONS = [
       { q: "1. คอนกรีตประกอบด้วยส่วนประกอบกี่ส่วน", opts: ["1 ส่วน", "2 ส่วน", "3 ส่วน", "4 ส่วน"], ans: 3 },
       { q: "2. ข้อใดคือส่วนประกอบของคอนกรีต", opts: ["ปูนซีเมนต์ น้ำ", "วัสดุประสาน วัสดุผสม", "ปูนซีเมนต์ น้ำ วัสดุประสาน", "ปูนซีเมนต์ น้ำ วัสดุประสาน วัสดุผสม"], ans: 3 },
@@ -446,8 +434,7 @@
       { q: "50. งานคอนกรีตตามข้อใดไม่ควรนำน้ำทะเลมาผสม", opts: ["คอนกรีตอัดแรง", "คอนกรีตเทคาน", "คอนกรีตงานหล่อ", "คอนกรีตในเขตหนาว"], ans: 0 }
     ];
 
-    const OPTION_LABELS = ["ก.", "ข.", "ค.", "ง."];
-
+    // Exam runtime state
     let examActive = false;
     let examSubmitted = false;
     let tabSwitches = 0;
@@ -455,13 +442,164 @@
     let currentStudent = { id: "", name: "" };
     let selectedAnswers = Array(QUESTIONS.length).fill(null);
 
-    function getBaseUrlWithoutHash() {
-      return window.location.href.split("#")[0];
+    // Cloud sync state
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudAvailable = false;
+    let cloudSubmissions = [];
+    let unsubscribeSnapshot = null;
+
+    const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "concrete-20106-exam";
+
+    function getPublicCollectionRef() {
+      return collection(db, "artifacts", appId, "public", "data", "exam_submissions");
     }
 
-    function getSheetsUrl() {
-      const saved = localStorage.getItem(STORAGE_KEYS.SHEETS_URL);
-      return (saved && saved.trim()) || DEFAULT_SHEETS_WEBAPP_URL.trim();
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          cloudAvailable = false;
+          updateSyncIndicator(false);
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        cloudAvailable = Boolean(currentUser);
+        updateSyncIndicator(cloudAvailable);
+
+        if (cloudAvailable) {
+          subscribeCloudSubmissions();
+        }
+      } catch (err) {
+        console.error("Cloud sync initialization error:", err);
+        cloudAvailable = false;
+        updateSyncIndicator(false);
+      }
+    }
+
+    function updateSyncIndicator(isConnected) {
+      const badge = document.getElementById("syncModeBadge");
+      const statusText = document.getElementById("teacherStatusText");
+      if (badge) {
+        if (isConnected) {
+          badge.textContent = "ซิงก์ข้ามอุปกรณ์อัตโนมัติ (ออนไลน์)";
+          badge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start";
+        } else {
+          badge.textContent = "โหมดบันทึกในเครื่อง (ออฟไลน์)";
+          badge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 self-start";
+        }
+      }
+      if (statusText) {
+        statusText.textContent = isConnected
+          ? "เชื่อมต่อระบบซิงก์กลางแล้ว คะแนนจากทุกเครื่องและทุกโทรศัพท์จะขึ้นที่นี่อัตโนมัติ"
+          : "กำลังแสดงข้อมูลที่บันทึกในเครื่องนี้ (หากเปิดบนระบบที่มีเซิร์ฟเวอร์ซิงก์จะรวมทุกเครื่องอัตโนมัติ)";
+      }
+    }
+
+    function subscribeCloudSubmissions() {
+      if (!cloudAvailable || !db || !currentUser || unsubscribeSnapshot) return;
+      const colRef = getPublicCollectionRef();
+      unsubscribeSnapshot = onSnapshot(
+        colRef,
+        (snapshot) => {
+          const rows = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            rows.push({
+              id: docSnap.id,
+              submittedAt: data.submittedAt || "-",
+              createdAtMs: Number(data.createdAtMs || 0),
+              studentId: data.studentId || "-",
+              studentName: data.studentName || "-",
+              score: Number(data.score ?? 0),
+              total: Number(data.total ?? QUESTIONS.length),
+              answeredCount: Number(data.answeredCount ?? 0),
+              tabSwitches: Number(data.tabSwitches ?? 0),
+              violationsDetail: data.violationsDetail || "-"
+            });
+          });
+          rows.sort((a, b) => b.createdAtMs - a.createdAtMs);
+          cloudSubmissions = rows;
+          if (!document.getElementById("teacherDashboard").classList.contains("hidden")) {
+            renderSubmissionsTable();
+          }
+        },
+        (error) => {
+          console.error("Firestore snapshot error:", error);
+        }
+      );
+    }
+
+    async function manualRefreshSubmissions() {
+      if (cloudAvailable && db && currentUser) {
+        try {
+          const snap = await getDocs(getPublicCollectionRef());
+          const rows = [];
+          snap.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            rows.push({
+              id: docSnap.id,
+              submittedAt: data.submittedAt || "-",
+              createdAtMs: Number(data.createdAtMs || 0),
+              studentId: data.studentId || "-",
+              studentName: data.studentName || "-",
+              score: Number(data.score ?? 0),
+              total: Number(data.total ?? QUESTIONS.length),
+              answeredCount: Number(data.answeredCount ?? 0),
+              tabSwitches: Number(data.tabSwitches ?? 0),
+              violationsDetail: data.violationsDetail || "-"
+            });
+          });
+          rows.sort((a, b) => b.createdAtMs - a.createdAtMs);
+          cloudSubmissions = rows;
+        } catch (err) {
+          console.error("Manual refresh error:", err);
+        }
+      }
+      renderSubmissionsTable();
+    }
+
+    function getLocalSubmissions() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalSubmission(record) {
+      try {
+        const list = getLocalSubmissions();
+        list.unshift(record);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.error("Local save error:", e);
+      }
+    }
+
+    function getActiveSubmissions() {
+      if (cloudAvailable) {
+        return cloudSubmissions;
+      }
+      return getLocalSubmissions();
+    }
+
+    // Navigation & routing
+    function getBaseUrlWithoutHash() {
+      return window.location.href.split("#")[0];
     }
 
     function updateShareLinks() {
@@ -486,11 +624,21 @@
       const isTeacher = h === "#teacher";
       document.getElementById("studentView").classList.toggle("hidden", isTeacher);
       document.getElementById("teacherView").classList.toggle("hidden", !isTeacher);
-      if (isTeacher) {
+
+      document.getElementById("goExamBtn").className = isTeacher
+        ? "px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300 transition cursor-pointer"
+        : "px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer";
+
+      document.getElementById("goTeacherBtn").className = isTeacher
+        ? "px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer"
+        : "px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300 transition cursor-pointer";
+
+      if (isTeacher && !document.getElementById("teacherDashboard").classList.contains("hidden")) {
         renderSubmissionsTable();
       }
     }
 
+    // Anti-cheating / tab-switch detection
     function logViolation(reason) {
       if (!examActive || examSubmitted) return;
       tabSwitches += 1;
@@ -499,7 +647,7 @@
       document.getElementById("violationBadge").textContent = `สลับหน้าจอ: ${tabSwitches} ครั้ง`;
       const notice = document.getElementById("violationNotice");
       notice.classList.remove("hidden");
-      notice.textContent = `ตรวจพบการสลับหน้าจอหรือออกจากหน้าสอบ (รวม ${tabSwitches} ครั้ง) — ระบบได้บันทึกแจ้งเตือนให้ผู้สอนแล้ว`;
+      notice.textContent = `ตรวจพบการสลับหน้าจอหรือออกจากหน้าสอบ (รวม ${tabSwitches} ครั้ง) — ระบบได้บันทึกเวลาและสาเหตุแจ้งเตือนให้ครูผู้สอนแล้ว`;
     }
 
     document.addEventListener("visibilitychange", () => {
@@ -510,43 +658,56 @@
 
     window.addEventListener("blur", () => {
       if (examActive && !examSubmitted) {
-        logViolation("หน้าต่างเบราว์เซอร์สูญเสียโฟกัส");
+        logViolation("หน้าต่างเบราว์เซอร์หรือหน้าจอสูญเสียโฟกัส");
       }
     });
 
+    // Render 50 multiple-choice questions
     function renderQuestions() {
       const container = document.getElementById("questionsContainer");
       container.innerHTML = "";
+
       QUESTIONS.forEach((item, qIdx) => {
-        const div = document.createElement("div");
-        div.className = "question-item";
-        const title = document.createElement("div");
-        title.className = "question-title";
+        const card = document.createElement("div");
+        card.className = "bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm";
+
+        const title = document.createElement("p");
+        title.className = "font-bold text-slate-900 text-sm sm:text-base mb-3";
         title.textContent = item.q;
-        div.appendChild(title);
+        card.appendChild(title);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "space-y-2";
 
         item.opts.forEach((optText, oIdx) => {
-          const row = document.createElement("label");
-          row.className = "option-row";
+          const label = document.createElement("label");
+          label.className =
+            "flex items-start gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-blue-50/50 hover:border-blue-300 cursor-pointer transition text-sm sm:text-base";
+
           const radio = document.createElement("input");
           radio.type = "radio";
-          radio.name = `q_${qIdx}`;
+          radio.name = `question_${qIdx}`;
           radio.value = String(oIdx);
           radio.checked = selectedAnswers[qIdx] === oIdx;
+          radio.className = "mt-1 w-4 h-4 text-blue-600 cursor-pointer shrink-0";
           radio.addEventListener("change", () => {
             selectedAnswers[qIdx] = oIdx;
             updateAnsweredCount();
           });
 
-          const span = document.createElement("span");
-          span.textContent = `${OPTION_LABELS[oIdx]} ${optText}`;
-          row.appendChild(radio);
-          row.appendChild(span);
-          div.appendChild(row);
+          const textSpan = document.createElement("span");
+          textSpan.className = "text-slate-800";
+          textSpan.textContent = `${OPTION_LABELS[oIdx]} ${optText}`;
+
+          label.appendChild(radio);
+          label.appendChild(textSpan);
+          optsWrap.appendChild(label);
         });
 
-        container.appendChild(div);
+        card.appendChild(optsWrap);
+        container.appendChild(card);
       });
+
       updateAnsweredCount();
     }
 
@@ -555,45 +716,7 @@
       document.getElementById("answeredCountBadge").textContent = `ตอบแล้ว ${count} / ${QUESTIONS.length} ข้อ`;
     }
 
-    function getSubmissions() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveSubmissionLocal(record) {
-      const list = getSubmissions();
-      list.unshift(record);
-      localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(list));
-    }
-
-    async function sendToGoogleSheets(record) {
-      const url = getSheetsUrl();
-      if (!url) return "ไม่ได้ตั้งค่าลิงก์ Google Sheets (บันทึกไว้ในเครื่องนี้แล้ว)";
-      try {
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            timestamp: record.submittedAt,
-            studentId: record.studentId,
-            studentName: record.studentName,
-            score: record.score,
-            total: record.total,
-            tabSwitches: record.tabSwitches,
-            violationsDetail: record.violationsDetail
-          })
-        });
-        return "ส่งข้อมูลไปยัง Google Sheets แล้ว";
-      } catch (err) {
-        return "ส่งไม่สำเร็จ (บันทึกไว้ในเครื่องนี้แล้ว)";
-      }
-    }
-
+    // Grading and submission
     async function handleSubmitExam() {
       if (examSubmitted) return;
       examSubmitted = true;
@@ -601,24 +724,40 @@
 
       let score = 0;
       QUESTIONS.forEach((item, idx) => {
-        if (selectedAnswers[idx] === item.ans) score += 1;
+        if (selectedAnswers[idx] === item.ans) {
+          score += 1;
+        }
       });
 
       const answeredCount = selectedAnswers.filter((v) => v !== null).length;
-      const nowIso = new Date().toLocaleString("th-TH");
+      const now = new Date();
       const record = {
-        submittedAt: nowIso,
+        submittedAt: now.toLocaleString("th-TH"),
+        createdAtMs: now.getTime(),
         studentId: currentStudent.id,
         studentName: currentStudent.name,
         score,
         total: QUESTIONS.length,
         answeredCount,
         tabSwitches,
-        violationsDetail: violationsLog.join(" | ") || "-"
+        violationsDetail: violationsLog.length ? violationsLog.join(" | ") : "-"
       };
 
-      saveSubmissionLocal(record);
-      const sheetsStatus = await sendToGoogleSheets(record);
+      saveLocalSubmission(record);
+
+      let syncMessage = "บันทึกในเครื่องเรียบร้อยแล้ว";
+      if (cloudAvailable && db && currentUser) {
+        try {
+          await addDoc(getPublicCollectionRef(), {
+            ...record,
+            submitterUid: currentUser.uid
+          });
+          syncMessage = "ซิงก์ขึ้นระบบกลางเรียบร้อยแล้ว (ครูเปิดดูได้จากทุกเครื่อง)";
+        } catch (err) {
+          console.error("Cloud upload failed:", err);
+          syncMessage = "ซิงก์ระบบกลางไม่สำเร็จชั่วคราว แต่บันทึกในเครื่องนี้แล้ว";
+        }
+      }
 
       document.getElementById("examArea").classList.add("hidden");
       document.getElementById("receiptCard").classList.remove("hidden");
@@ -627,60 +766,145 @@
       document.getElementById("receiptTime").textContent = record.submittedAt;
       document.getElementById("receiptAnswered").textContent = `${record.answeredCount} / ${record.total} ข้อ`;
       document.getElementById("receiptViolations").textContent = `${record.tabSwitches} ครั้ง`;
-      document.getElementById("receiptSheetsStatus").textContent = sheetsStatus;
+      document.getElementById("receiptSyncStatus").textContent = syncMessage;
     }
 
+    // Teacher dashboard rendering & actions
     function renderSubmissionsTable() {
       const tbody = document.getElementById("submissionsTableBody");
-      const list = getSubmissions();
-      document.getElementById("submissionCountLabel").textContent = String(list.length);
+      const rows = getActiveSubmissions();
+      document.getElementById("submissionCountLabel").textContent = String(rows.length);
 
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--muted);">ยังไม่มีข้อมูลการส่งข้อสอบในเครื่องนี้</td></tr>`;
+      if (!rows.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-6 px-4 text-center text-slate-500">
+              ยังไม่มีข้อมูลการส่งข้อสอบ
+            </td>
+          </tr>
+        `;
         return;
       }
 
       tbody.innerHTML = "";
-      list.forEach((row, index) => {
+      rows.forEach((row, idx) => {
         const tr = document.createElement("tr");
-        const cells = [
-          String(index + 1),
+        tr.className = "hover:bg-slate-50/80";
+
+        const values = [
+          String(idx + 1),
           row.submittedAt || "-",
           row.studentId || "-",
           row.studentName || "-",
-          `${row.score} / ${row.total}`,
-          String(row.tabSwitches || 0),
+          `${row.score ?? 0} / ${row.total ?? QUESTIONS.length}`,
+          String(row.tabSwitches ?? 0),
           row.violationsDetail || "-"
         ];
-        cells.forEach((val) => {
+
+        values.forEach((val, colIdx) => {
           const td = document.createElement("td");
+          td.className = "py-3 px-3 text-slate-800";
+          if (colIdx === 4) {
+            td.className = "py-3 px-3 font-bold text-blue-700 whitespace-nowrap";
+          } else if (colIdx === 5 && Number(row.tabSwitches || 0) > 0) {
+            td.className = "py-3 px-3 font-bold text-red-600 whitespace-nowrap";
+          }
           td.textContent = val;
           tr.appendChild(td);
         });
+
         tbody.appendChild(tr);
       });
     }
 
     function exportCsv() {
-      const list = getSubmissions();
-      if (!list.length) return;
-      const headers = ["ลำดับ", "เวลาที่ส่ง", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "คะแนน", "คะแนนเต็ม", "จำนวนครั้งที่สลับหน้าจอ", "บันทึกการแจ้งเตือน"];
-      const lines = [headers.map((h) => `"${h.replaceAll('"', '""')}"`).join(",")];
-      list.forEach((r, idx) => {
-        const vals = [idx + 1, r.submittedAt, r.studentId, r.studentName, r.score, r.total, r.tabSwitches, r.violationsDetail];
-        lines.push(vals.map((v) => `"${String(v ?? "").replaceAll('"', '""')}"`).join(","));
+      const rows = getActiveSubmissions();
+      if (!rows.length) return;
+
+      const headers = [
+        "ลำดับ",
+        "เวลาที่ส่ง",
+        "รหัสนักศึกษา",
+        "ชื่อ - นามสกุล",
+        "คะแนน",
+        "คะแนนเต็ม",
+        "จำนวนข้อที่ทำ",
+        "จำนวนครั้งที่สลับหน้าจอ",
+        "รายละเอียดการแจ้งเตือน"
+      ];
+
+      const lines = [headers.map((h) => `"${String(h).replaceAll('"', '""')}"`).join(",")];
+      rows.forEach((r, idx) => {
+        const lineVals = [
+          idx + 1,
+          r.submittedAt || "-",
+          r.studentId || "-",
+          r.studentName || "-",
+          r.score ?? 0,
+          r.total ?? QUESTIONS.length,
+          r.answeredCount ?? 0,
+          r.tabSwitches ?? 0,
+          r.violationsDetail || "-"
+        ];
+        lines.push(lineVals.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(","));
       });
+
       const bom = "\uFEFF";
       const blob = new Blob([bom + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "scores_concrete_20106.csv";
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    // Event listeners
+    function copyTextFallback(text, labelText) {
+      const feedback = document.getElementById("copyFeedback");
+      const showMsg = (ok) => {
+        if (!feedback) return;
+        feedback.textContent = ok
+          ? `คัดลอก${labelText}เรียบร้อยแล้ว`
+          : `คัดลอกไม่สำเร็จ กรุณาเลือกและคัดลอกลิงก์ด้วยตนเอง: ${text}`;
+        feedback.classList.remove("hidden");
+        setTimeout(() => feedback.classList.add("hidden"), 3000);
+      };
+
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showMsg(copied);
+      } catch (e) {
+        showMsg(false);
+      }
+    }
+
+    async function handleClearAllRecords() {
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
+      if (cloudAvailable && db && currentUser) {
+        try {
+          const snap = await getDocs(getPublicCollectionRef());
+          const deletions = [];
+          snap.forEach((docSnap) => {
+            deletions.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "exam_submissions", docSnap.id)));
+          });
+          await Promise.all(deletions);
+          cloudSubmissions = [];
+        } catch (err) {
+          console.error("Failed to clear cloud records:", err);
+        }
+      }
+      document.getElementById("confirmClearBox").classList.add("hidden");
+      renderSubmissionsTable();
+    }
+
+    // Event bindings
     document.getElementById("goExamBtn").addEventListener("click", () => setRoute("#exam"));
     document.getElementById("goTeacherBtn").addEventListener("click", () => setRoute("#teacher"));
     window.addEventListener("hashchange", applyRoute);
@@ -688,17 +912,12 @@
     document.getElementById("startExamBtn").addEventListener("click", () => {
       const sId = document.getElementById("studentIdInput").value.trim();
       const sName = document.getElementById("studentNameInput").value.trim();
-      const sUrl = document.getElementById("sheetsUrlStudentInput").value.trim();
       const errBox = document.getElementById("loginError");
 
       if (!sId || !sName) {
-        errBox.textContent = "กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ครบถ้วนก่อนเริ่มสอบ";
+        errBox.textContent = "กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ครบถ้วนก่อนเริ่มทำแบบทดสอบ";
         errBox.classList.remove("hidden");
         return;
-      }
-
-      if (sUrl) {
-        localStorage.setItem(STORAGE_KEYS.SHEETS_URL, sUrl);
       }
 
       errBox.classList.add("hidden");
@@ -717,19 +936,28 @@
       document.getElementById("violationNotice").classList.add("hidden");
 
       renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.getElementById("submitExamBtn").addEventListener("click", handleSubmitExam);
     document.getElementById("submitExamBottomBtn").addEventListener("click", handleSubmitExam);
 
+    document.getElementById("newExamBtn").addEventListener("click", () => {
+      document.getElementById("receiptCard").classList.add("hidden");
+      document.getElementById("studentLoginCard").classList.remove("hidden");
+      document.getElementById("studentIdInput").value = "";
+      document.getElementById("studentNameInput").value = "";
+      examSubmitted = false;
+      examActive = false;
+    });
+
     document.getElementById("teacherLoginBtn").addEventListener("click", () => {
       const pass = document.getElementById("teacherPassInput").value;
       const err = document.getElementById("teacherAuthError");
-      if (pass === STORAGE_KEYS.TEACHER_PASS) {
+      if (pass === TEACHER_PASS) {
         err.classList.add("hidden");
         document.getElementById("teacherAuthCard").classList.add("hidden");
         document.getElementById("teacherDashboard").classList.remove("hidden");
-        document.getElementById("sheetsUrlTeacherInput").value = getSheetsUrl();
         updateShareLinks();
         renderSubmissionsTable();
       } else {
@@ -737,42 +965,48 @@
       }
     });
 
+    document.getElementById("teacherPassInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        document.getElementById("teacherLoginBtn").click();
+      }
+    });
+
     document.getElementById("teacherLogoutBtn").addEventListener("click", () => {
       document.getElementById("teacherPassInput").value = "";
+      document.getElementById("confirmClearBox").classList.add("hidden");
       document.getElementById("teacherDashboard").classList.add("hidden");
       document.getElementById("teacherAuthCard").classList.remove("hidden");
     });
 
     document.getElementById("copyStudentLinkBtn").addEventListener("click", () => {
       const val = document.getElementById("studentShareLink").value;
-      navigator.clipboard?.writeText(val);
+      copyTextFallback(val, "ลิงก์นักเรียน (#exam)");
     });
 
     document.getElementById("copyTeacherLinkBtn").addEventListener("click", () => {
       const val = document.getElementById("teacherShareLink").value;
-      navigator.clipboard?.writeText(val);
+      copyTextFallback(val, "ลิงก์ครู (#teacher)");
     });
 
-    document.getElementById("saveSheetsUrlBtn").addEventListener("click", () => {
-      const val = document.getElementById("sheetsUrlTeacherInput").value.trim();
-      localStorage.setItem(STORAGE_KEYS.SHEETS_URL, val);
-      const msg = document.getElementById("sheetsSaveMsg");
-      msg.classList.remove("hidden");
-      setTimeout(() => msg.classList.add("hidden"), 2500);
-    });
-
+    document.getElementById("refreshSyncBtn").addEventListener("click", manualRefreshSubmissions);
     document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
 
     document.getElementById("clearRecordsBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEYS.SUBMISSIONS);
-      renderSubmissionsTable();
+      document.getElementById("confirmClearBox").classList.remove("hidden");
     });
 
-    // Initialize
+    document.getElementById("confirmClearNoBtn").addEventListener("click", () => {
+      document.getElementById("confirmClearBox").classList.add("hidden");
+    });
+
+    document.getElementById("confirmClearYesBtn").addEventListener("click", handleClearAllRecords);
+
+    // Initialize app
     if (!window.location.hash) {
       window.location.hash = "#exam";
     }
     applyRoute();
+    initCloudSync();
   </script>
 </body>
 </html>
