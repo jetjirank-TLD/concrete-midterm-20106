@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบทดสอบกลางภาค วิชาเทคนิคคอนกรีต (20106-2021)</title>
+  <!-- โหลด Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- โหลดฟอนต์ Inter และ Sarabun สำหรับภาษาไทยที่อ่านง่าย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            concrete: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            },
+            safety: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* พื้นหลังคอนกรีตแบบเบาๆ */
+    .concrete-bg {
+      background-color: #eef1f4;
+      background-image:
+        radial-gradient(rgba(100, 116, 139, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* ป้องกันการเลือกข้อความในโหมดสอบ */
+    .exam-protected {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Scrollbar สวยงาม */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="concrete-bg text-concrete-900 min-h-screen flex flex-col">
+
+  <!-- แถบแจ้งเตือนแบบกำหนดเอง (แทน alert / confirm) -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none"></div>
+
+  <!-- โมดัลยืนยัน/แจ้งเตือนระบบ -->
+  <div id="modalBackdrop" class="fixed inset-0 bg-concrete-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div id="modalCard" class="bg-white border-2 border-concrete-200 rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+      <div class="flex items-start gap-3 mb-4">
+        <div id="modalIcon" class="w-10 h-10 rounded-xl bg-safety-500/15 text-safety-600 flex items-center justify-center shrink-0 font-bold text-lg">!</div>
+        <div>
+          <h3 id="modalTitle" class="text-lg font-bold text-concrete-900">แจ้งเตือน</h3>
+          <p id="modalMessage" class="text-sm text-concrete-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="modalActions" class="flex justify-end gap-2 mt-6"></div>
+    </div>
+  </div>
+
+  <!-- ส่วนหัวหลัก (Top Header) -->
+  <header class="bg-concrete-900 text-white border-b-4 border-safety-500 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- ไอคอนบล็อกคอนกรีต/โครงสร้าง -->
+        <div class="w-10 h-10 rounded-xl bg-safety-500 text-concrete-950 flex items-center justify-center font-extrabold shadow-inner shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-safety-500/20 text-safety-400 border border-safety-500/30">
+              รหัสวิชา 20106-2021
+            </span>
+            <span id="statusBadge" class="text-xs font-medium px-2 py-0.5 rounded-md bg-concrete-800 text-concrete-300">
+              พร้อมใช้งาน
+            </span>
+            <span id="syncStatusBadge" class="text-xs font-medium px-2 py-0.5 rounded-md bg-concrete-800 text-concrete-400">
+              โหมดพร้อมใช้งานในเบราว์เซอร์
+            </span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold leading-snug mt-0.5">
+            ข้อสอบกลางภาค วิชาเทคนิคคอนกรีต (50 ข้อ)
+          </h1>
+        </div>
+      </div>
+
+      <!-- สถานะระหว่างสอบ หรือ ปุ่มนำทางลิงก์ผู้สอบ / พอร์ทัลครู -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="headerExamStats" class="hidden items-center gap-2 sm:gap-3 bg-concrete-800/90 border border-concrete-700 px-3 py-1.5 rounded-xl">
+          <div class="text-right">
+            <div class="text-[11px] text-concrete-400 leading-none">เวลาคงเหลือ</div>
+            <div id="timerDisplay" class="text-sm sm:text-base font-bold font-mono text-safety-400 mt-0.5">60:00</div>
+          </div>
+          <div class="h-7 w-px bg-concrete-700"></div>
+          <div class="text-right">
+            <div class="text-[11px] text-concrete-400 leading-none">ละเมิดกฎ</div>
+            <div id="violationDisplay" class="text-sm sm:text-base font-bold font-mono text-emerald-400 mt-0.5">0 / 3</div>
+          </div>
+        </div>
+
+        <button id="btnGoStudentExam" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-concrete-800 hover:bg-concrete-700 text-concrete-100 border border-concrete-600 transition cursor-pointer">
+          หน้าสอบ (#exam)
+        </button>
+
+        <button id="btnOpenTeacher" type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-safety-500/15 hover:bg-safety-500/25 text-safety-300 border border-safety-500/40 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-safety-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>พอร์ทัลครู (#teacher)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- พื้นที่เนื้อหาหลัก -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== 1. หน้าลงทะเบียนผู้สอบ (#exam) ==================== -->
+    <section id="viewRegister" class="max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-lg border border-concrete-200 overflow-hidden">
+        <!-- แบนเนอร์หัวข้อ -->
+        <div class="bg-concrete-800 text-white p-6 sm:p-8 border-b-4 border-safety-500">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-safety-400 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+                Midterm Examination • Concrete Technology
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold mt-1">ลงทะเบียนเข้าทำแบบทดสอบ</h2>
+              <p class="text-concrete-300 text-sm mt-1.5">
+                กรุณากรอกข้อมูลให้ครบถ้วนและอ่านกติกาการสอบก่อนเริ่มทำข้อสอบ (50 ข้อปรนัย • 50 คะแนน • ส่งคะแนนตรงสู่ระบบของอาจารย์)
+              </p>
+            </div>
+            <div class="bg-concrete-900/80 border border-concrete-700 rounded-xl p-3.5 text-xs space-y-1 shrink-0">
+              <div><span class="text-concrete-400">เวลาสอบ:</span> <strong id="regTimeInfo" class="text-safety-400">60 นาที</strong></div>
+              <div><span class="text-concrete-400">เกณฑ์ส่งอัตโนมัติ:</span> <strong id="regViolationInfo" class="text-rose-400">ละเมิด 3 ครั้ง</strong></div>
+              <div><span class="text-concrete-400">การแสดงคะแนน:</span> <strong class="text-emerald-400">ส่งตรงให้อาจารย์เท่านั้น</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- ฟอร์มกรอกข้อมูลผู้สอบ -->
+          <form id="registerForm" class="lg:col-span-7 space-y-5" novalidate>
+            <div>
+              <label for="studentName" class="block text-sm font-bold text-concrete-800 mb-1.5">
+                ชื่อ - นามสกุล <span class="text-rose-600">*</span>
+              </label>
+              <input id="studentName" type="text" required placeholder="เช่น นายสมชาย ใจดี"
+                class="w-full px-4 py-3 rounded-xl border border-concrete-300 bg-concrete-50 focus:bg-white focus:border-safety-500 focus:ring-2 focus:ring-safety-500/20 outline-none transition text-sm sm:text-base" />
+              <p id="errName" class="text-xs text-rose-600 mt-1 hidden">กรุณากรอกชื่อ-นามสกุล</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="studentId" class="block text-sm font-bold text-concrete-800 mb-1.5">
+                  รหัสนักศึกษา <span class="text-rose-600">*</span>
+                </label>
+                <input id="studentId" type="text" required placeholder="เช่น 6620106001"
+                  class="w-full px-4 py-3 rounded-xl border border-concrete-300 bg-concrete-50 focus:bg-white focus:border-safety-500 focus:ring-2 focus:ring-safety-500/20 outline-none transition text-sm sm:text-base font-mono" />
+                <p id="errId" class="text-xs text-rose-600 mt-1 hidden">กรุณากรอกรหัสนักศึกษา</p>
+              </div>
+
+              <div>
+                <label for="studentRoom" class="block text-sm font-bold text-concrete-800 mb-1.5">
+                  ห้อง / กลุ่มเรียน <span class="text-rose-600">*</span>
+                </label>
+                <input id="studentRoom" type="text" required placeholder="เช่น ปวช.2/1 หรือ ก่อสร้าง 1"
+                  class="w-full px-4 py-3 rounded-xl border border-concrete-300 bg-concrete-50 focus:bg-white focus:border-safety-500 focus:ring-2 focus:ring-safety-500/20 outline-none transition text-sm sm:text-base" />
+                <p id="errRoom" class="text-xs text-rose-600 mt-1 hidden">กรุณากรอกห้องหรือกลุ่มเรียน</p>
+              </div>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-300/80 rounded-xl p-4">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input id="acceptRules" type="checkbox"
+                  class="mt-1 w-4 h-4 rounded border-concrete-400 text-safety-600 focus:ring-safety-500 cursor-pointer" />
+                <span class="text-xs sm:text-sm text-concrete-800 leading-relaxed">
+                  ข้าพเจ้ายอมรับกติกาการสอบออนไลน์ และรับทราบว่าระบบจะบันทึกการสลับหน้าจอ การออกจากโหมดเต็มจอ การคัดลอก และส่งคำตอบพร้อมคะแนนไปยังระบบของอาจารย์ผู้สอนทันที
+                </span>
+              </label>
+              <p id="errRules" class="text-xs text-rose-600 mt-1.5 hidden">กรุณายอมรับกติกาการสอบก่อนเริ่มทำข้อสอบ</p>
+            </div>
+
+            <button id="btnStartExam" type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-safety-500 hover:bg-safety-600 active:bg-safety-700 text-concrete-950 font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>เริ่มทำข้อสอบทันที</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </form>
+
+          <!-- กติกาและระบบป้องกันการโกง -->
+          <div class="lg:col-span-5 bg-concrete-50 border border-concrete-200 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-concrete-900 flex items-center gap-2 mb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-safety-500"></span>
+                กติกาและระบบป้องกันการโกง
+              </h3>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-concrete-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-safety-600 font-bold">•</span>
+                  <span>ระบบจะ<strong>สลับลำดับข้อสอบและตัวเลือก</strong>เฉพาะบุคคล และตรวจคะแนนส่งตรงไปยังระบบของอาจารย์ผู้สอน</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-safety-600 font-bold">•</span>
+                  <span>ระบบบันทึกการสลับแท็บ ย่อหน้าต่าง ออกจากโหมดเต็มจอ และพยายามคัดลอก พร้อมส่งข้อสอบอัตโนมัติเมื่อครบกำหนด</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-safety-600 font-bold">•</span>
+                  <span>เมื่อส่งข้อสอบแล้ว หน้าจอผู้สอบจะแสดงเฉพาะ<strong>ใบยืนยันการส่งคำตอบ</strong> (ไม่แสดงคะแนนหรือเฉลยให้นักเรียน)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-safety-600 font-bold">•</span>
+                  <span>สามารถกดปุ่ม <strong>"ทำเครื่องหมายทบทวน"</strong> เพื่อกลับมาตรวจสอบข้อที่ยังไม่มั่นใจได้</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-concrete-200 text-xs text-concrete-500 flex items-center justify-between">
+              <span>หัวข้อ: คอนกรีต ปูนซีเมนต์ ทราย หิน น้ำ</span>
+              <span class="font-semibold text-concrete-700">50 ข้อ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. หน้าทำข้อสอบ ==================== -->
+    <section id="viewExam" class="hidden exam-protected">
+      <!-- แถบสรุปสถานะ -->
+      <div class="bg-white rounded-2xl shadow-md border border-concrete-200 p-4 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- ข้อมูลผู้สอบ -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-concrete-800 text-white flex items-center justify-center font-bold text-sm shrink-0" id="studentAvatar">
+              นศ
+            </div>
+            <div>
+              <div id="examStudentInfo" class="font-bold text-concrete-900 text-sm sm:text-base">ชื่อผู้สอบ</div>
+              <div id="examStudentMeta" class="text-xs text-concrete-500">รหัส • ห้อง</div>
+            </div>
+          </div>
+
+          <!-- ตัวชี้วัดความคืบหน้า (ซ่อนคะแนนสดระหว่างทำเพื่อส่งคะแนนให้อาจารย์เท่านั้น) -->
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <div class="bg-concrete-50 border border-concrete-200 rounded-xl px-4 py-2">
+              <div class="text-[11px] text-concrete-500">ตอบแล้ว</div>
+              <div id="answeredCountDisplay" class="text-base sm:text-lg font-bold text-concrete-900">0 / 50</div>
+            </div>
+
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl px-4 py-2">
+              <div class="text-[11px] text-amber-800">ทำเครื่องหมาย</div>
+              <div id="flaggedCountDisplay" class="text-base sm:text-lg font-bold text-amber-700">0 ข้อ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- แถบความคืบหน้า (Progress Bar) -->
+        <div class="mt-4">
+          <div class="w-full h-2.5 bg-concrete-200 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-safety-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- เค้าโครงหลัก: ข้อสอบด้านซ้าย + แถบนำทางเลขข้อด้านขวา -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- การ์ดคำถามปัจจุบัน -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-md border border-concrete-200 p-5 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-concrete-200">
+            <div class="flex items-center gap-2">
+              <span id="qOrderBadge" class="px-3 py-1 rounded-lg bg-concrete-900 text-white text-xs sm:text-sm font-bold">
+                ข้อที่ 1 / 50
+              </span>
+              <span id="qOriginalBadge" class="px-2.5 py-1 rounded-lg bg-concrete-100 text-concrete-600 text-xs font-medium">
+                ต้นฉบับข้อ #1
+              </span>
+            </div>
+
+            <button id="btnToggleFlag" type="button"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-concrete-300 text-concrete-700 hover:bg-amber-50 hover:border-amber-400 transition flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              <span id="flagBtnText">ทำเครื่องหมายทบทวน</span>
+            </button>
+          </div>
+
+          <!-- เนื้อหาคำถาม -->
+          <h2 id="questionText" class="text-lg sm:text-xl font-bold text-concrete-900 leading-relaxed mb-6">
+            กำลังโหลดคำถาม...
+          </h2>
+
+          <!-- รายการตัวเลือก -->
+          <div id="choicesContainer" class="space-y-3"></div>
+
+          <!-- ปุ่มเลื่อนข้อ และส่งข้อสอบ -->
+          <div class="mt-8 pt-5 border-t border-concrete-200 flex flex-wrap items-center justify-between gap-3">
+            <button id="btnPrevQ" type="button"
+              class="px-4 py-2.5 rounded-xl font-semibold text-sm bg-concrete-100 hover:bg-concrete-200 text-concrete-800 border border-concrete-300 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>ข้อก่อนหน้า</span>
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              <button id="btnNextQ" type="button"
+                class="px-4 py-2.5 rounded-xl font-semibold text-sm bg-concrete-800 hover:bg-concrete-900 text-white transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                <span>ข้อถัดไป</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button id="btnSubmitExam" type="button"
+                class="px-5 py-2.5 rounded-xl font-bold text-sm bg-safety-500 hover:bg-safety-600 text-concrete-950 shadow-sm transition cursor-pointer">
+                ส่งข้อสอบ
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- แถบนำทางเลขข้อ (Question Navigator) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-concrete-200 p-5 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-concrete-900 text-sm sm:text-base">แถบนำทางเลขข้อ (1–50)</h3>
+            <span class="text-xs text-concrete-500">คลิกเพื่อข้ามข้อ</span>
+          </div>
+
+          <!-- คำอธิบายสัญลักษณ์ -->
+          <div class="flex flex-wrap gap-3 text-[11px] text-concrete-600 mb-4 pb-3 border-b border-concrete-100">
+            <span class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> ตอบแล้ว
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> ทบทวน
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-concrete-200 inline-block"></span> ยังไม่ตอบ
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded ring-2 ring-concrete-900 bg-white inline-block"></span> ข้อปัจจุบัน
+            </span>
+          </div>
+
+          <div id="questionNavGrid" class="grid grid-cols-10 sm:grid-cols-10 lg:grid-cols-5 xl:grid-cols-10 gap-1.5 max-h-80 overflow-y-auto p-0.5"></div>
+
+          <div class="mt-4 pt-4 border-t border-concrete-200">
+            <button id="btnToggleFullscreen" type="button"
+              class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-concrete-100 hover:bg-concrete-200 text-concrete-700 border border-concrete-300 transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+              <span>เข้าสู่โหมดเต็มจอ (แนะนำ)</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. หน้าใบยืนยันการส่งคำตอบสำหรับผู้สอบ ==================== -->
+    <section id="viewReceipt" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-xl border border-concrete-200 overflow-hidden">
+        <div class="bg-concrete-900 text-white p-6 sm:p-8 border-b-4 border-emerald-500 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <span id="receiptAutoBadge" class="hidden inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 mb-2">
+            ระบบส่งคำตอบอัตโนมัติ
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold">ส่งคำตอบเรียบร้อยแล้ว</h2>
+          <p class="text-emerald-300 font-semibold text-sm sm:text-base mt-2">
+            คะแนนถูกบันทึกและเตรียมส่งให้ระบบของอาจารย์ผู้สอนเรียบร้อยแล้ว
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="bg-concrete-50 border border-concrete-200 rounded-2xl p-4 sm:p-5 space-y-2.5 text-sm">
+            <div class="flex justify-between gap-2">
+              <span class="text-concrete-500">เลขที่ใบยืนยัน:</span>
+              <span id="receiptId" class="font-mono font-bold text-concrete-900">-</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-concrete-500">ชื่อ - นามสกุล:</span>
+              <span id="receiptName" class="font-bold text-concrete-900">-</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-concrete-500">รหัสนักศึกษา:</span>
+              <span id="receiptStudentId" class="font-mono font-semibold text-concrete-900">-</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-concrete-500">ห้อง / กลุ่มเรียน:</span>
+              <span id="receiptRoom" class="font-semibold text-concrete-900">-</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-concrete-500">จำนวนข้อที่ตอบ:</span>
+              <span id="receiptAnswered" class="font-bold text-concrete-900">0 / 50 ข้อ</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-concrete-500">เวลาที่ใช้ทำ:</span>
+              <span id="receiptTimeUsed" class="font-mono font-semibold text-concrete-900">00:00</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-concrete-500">จำนวนครั้งที่ตรวจพบการละเมิดกฎ:</span>
+              <span id="receiptViolations" class="font-mono font-bold text-concrete-900">0 ครั้ง</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-concrete-500">วัน-เวลาที่ส่งคำตอบ:</span>
+              <span id="receiptSubmittedAt" class="text-concrete-800">-</span>
+            </div>
+            <div id="receiptSyncRow" class="flex justify-between gap-2 pt-2 border-t border-concrete-200">
+              <span class="text-concrete-500">สถานะการบันทึกผล:</span>
+              <span id="receiptSyncStatus" class="font-bold text-emerald-700">บันทึกในเครื่องเรียบร้อยแล้ว</span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-xs sm:text-sm text-amber-950">
+            <strong>หมายเหตุ:</strong> ระบบไม่แสดงคะแนนหรือเฉลยข้อสอบบนหน้าจอผู้สอบ คะแนนและบันทึกการสอบถูกเก็บไว้สำหรับให้ครูผู้สอนตรวจสอบในพอร์ทัลครู (#teacher)
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button id="btnBackToRegister" type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold bg-safety-500 hover:bg-safety-600 text-concrete-950 transition cursor-pointer">
+              กลับสู่หน้าลงทะเบียน (#exam)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. พอร์ทัลครู / อาจารย์ (#teacher) ==================== -->
+    <section id="viewTeacher" class="hidden space-y-6">
+      <!-- กล่องล็อกอินโหมดครู -->
+      <div id="teacherLoginCard" class="max-w-md mx-auto bg-white rounded-2xl shadow-lg border border-concrete-200 p-6 sm:p-8">
+        <div class="w-12 h-12 rounded-2xl bg-concrete-900 text-safety-400 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold text-concrete-900">เข้าสู่ระบบพอร์ทัลครู / อาจารย์ (#teacher)</h2>
+        <p class="text-xs sm:text-sm text-concrete-600 mt-1">
+          สำหรับดูคะแนนนักเรียน ตรวจสอบบันทึกการละเมิดกฎ ตั้งค่าการสอบ และส่งออก CSV (รหัสผ่านเริ่มต้น: <code class="bg-concrete-100 px-1.5 py-0.5 rounded font-bold text-concrete-900">20106</code>)
+        </p>
+
+        <form id="teacherLoginForm" class="mt-5 space-y-4">
+          <div>
+            <label for="teacherPassInput" class="block text-sm font-bold text-concrete-800 mb-1.5">รหัสผ่านครู/อาจารย์</label>
+            <input id="teacherPassInput" type="password" placeholder="กรอกรหัสผ่าน"
+              class="w-full px-4 py-2.5 rounded-xl border border-concrete-300 bg-concrete-50 focus:bg-white focus:border-safety-500 outline-none text-sm" />
+            <p id="errTeacherPass" class="text-xs text-rose-600 mt-1 hidden">รหัสผ่านไม่ถูกต้อง</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="submit"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-concrete-900 hover:bg-concrete-800 text-white font-bold text-sm transition cursor-pointer">
+              เข้าสู่พอร์ทัลครู
+            </button>
+            <button id="btnCancelTeacherLogin" type="button"
+              class="py-2.5 px-4 rounded-xl bg-concrete-100 hover:bg-concrete-200 text-concrete-700 font-semibold text-sm transition cursor-pointer">
+              กลับหน้าสอบ
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- แดชบอร์ดครู/อาจารย์หลังเข้าสู่ระบบ -->
+      <div id="teacherDashboard" class="hidden space-y-6">
+        <div class="bg-concrete-900 text-white rounded-2xl p-6 border-b-4 border-safety-500 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-safety-500/20 text-safety-400">Instructor Portal • #teacher</span>
+            <h2 class="text-2xl font-bold mt-1">จัดการการสอบ & ตรวจคะแนน • วิชาเทคนิคคอนกรีต (20106-2021)</h2>
+            <p id="teacherSessionInfo" class="text-xs text-concrete-400 mt-1">
+              ข้อมูลถูกจัดเก็บในเบราว์เซอร์ของอุปกรณ์ที่ใช้งานและสามารถส่งออกเป็นไฟล์ CSV ได้ทันที
+            </p>
+          </div>
+          <button id="btnLogoutTeacher" type="button"
+            class="px-4 py-2 rounded-xl bg-concrete-800 hover:bg-concrete-700 text-sm font-semibold border border-concrete-600 transition cursor-pointer">
+            ออกจากพอร์ทัลครู
+          </button>
+        </div>
+
+        <!-- กล่องลิงก์สำหรับแชร์ (ลิงก์สอบนักเรียน & ลิงก์พอร์ทัลครู) -->
+        <div class="bg-white rounded-2xl shadow-md border border-concrete-200 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-concrete-50 border border-concrete-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase tracking-wide text-safety-700 mb-1">ลิงก์สำหรับส่งให้นักเรียนทำข้อสอบ</div>
+            <div class="flex items-center gap-2">
+              <input id="shareStudentLinkInput" type="text" readonly
+                class="w-full px-3 py-2 rounded-lg border border-concrete-300 bg-white text-xs font-mono text-concrete-800 outline-none" />
+              <button id="btnCopyStudentLink" type="button"
+                class="px-3.5 py-2 rounded-lg bg-safety-500 hover:bg-safety-600 text-concrete-950 text-xs font-bold shrink-0 cursor-pointer">
+                คัดลอกลิงก์สอบ
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-concrete-50 border border-concrete-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase tracking-wide text-emerald-700 mb-1">ลิงก์สำหรับครูเปิดดูคะแนนนักเรียน</div>
+            <div class="flex items-center gap-2">
+              <input id="shareTeacherLinkInput" type="text" readonly
+                class="w-full px-3 py-2 rounded-lg border border-concrete-300 bg-white text-xs font-mono text-concrete-800 outline-none" />
+              <button id="btnCopyTeacherLink" type="button"
+                class="px-3.5 py-2 rounded-lg bg-concrete-900 hover:bg-concrete-800 text-white text-xs font-bold shrink-0 cursor-pointer">
+                คัดลอกลิงก์ครู
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- การ์ดสถิติสรุปผลคะแนน -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-concrete-200 p-4 shadow-xs">
+            <div class="text-xs text-concrete-500">ผู้ส่งข้อสอบทั้งหมด</div>
+            <div id="sumTotalStudents" class="text-2xl font-extrabold text-concrete-900 mt-1">0 คน</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-concrete-200 p-4 shadow-xs">
+            <div class="text-xs text-concrete-500">คะแนนเฉลี่ย</div>
+            <div id="sumAvgScore" class="text-2xl font-extrabold text-emerald-700 mt-1">0.0 / 50</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-concrete-200 p-4 shadow-xs">
+            <div class="text-xs text-concrete-500">คะแนนสูงสุด / ต่ำสุด</div>
+            <div id="sumMinMaxScore" class="text-2xl font-extrabold text-safety-700 mt-1">0 / 0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-concrete-200 p-4 shadow-xs">
+            <div class="text-xs text-concrete-500">ผู้มีประวัติละเมิดกฎ</div>
+            <div id="sumViolatedStudents" class="text-2xl font-extrabold text-rose-700 mt-1">0 คน</div>
+          </div>
+        </div>
+
+        <!-- แท็บภายในพอร์ทัลครู -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-ttab="results" class="teacher-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-concrete-900 text-white cursor-pointer">
+            ผลคะแนนและบันทึกการสอบ (<span id="teacherRecordCount">0</span>)
+          </button>
+          <button type="button" data-ttab="settings" class="teacher-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white hover:bg-concrete-100 text-concrete-800 border border-concrete-200 cursor-pointer">
+            ตั้งค่าการสอบ & ป้องกันการโกง
+          </button>
+          <button type="button" data-ttab="answers" class="teacher-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white hover:bg-concrete-100 text-concrete-800 border border-concrete-200 cursor-pointer">
+            ตารางเฉลย 50 ข้อ
+          </button>
+        </div>
+
+        <!-- แท็บ 1: ผลคะแนนผู้สอบ -->
+        <div id="ttab-results" class="teacher-panel bg-white rounded-2xl shadow-md border border-concrete-200 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-concrete-200">
+            <div>
+              <h3 class="text-lg font-bold text-concrete-900">ตารางผลคะแนนและประวัติการละเมิดกฎของผู้สอบ</h3>
+              <p id="resultsSourceNote" class="text-xs text-concrete-500">แสดงผลคะแนนและบันทึกการละเมิดกฎในเบราว์เซอร์ของอุปกรณ์นี้</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnExportCsv" type="button"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                ส่งออกไฟล์ CSV
+              </button>
+              <button id="btnClearResults" type="button"
+                class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                ล้างประวัติทั้งหมด
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-concrete-100 text-concrete-700 border-b border-concrete-200">
+                  <th class="py-3 px-3 rounded-tl-xl">#</th>
+                  <th class="py-3 px-3">รหัสนักศึกษา</th>
+                  <th class="py-3 px-3">ชื่อ - นามสกุล</th>
+                  <th class="py-3 px-3">ห้อง/กลุ่ม</th>
+                  <th class="py-3 px-3">คะแนน</th>
+                  <th class="py-3 px-3">ละเมิดกฎ</th>
+                  <th class="py-3 px-3">รายละเอียดการละเมิด</th>
+                  <th class="py-3 px-3">สถานะส่ง</th>
+                  <th class="py-3 px-3 rounded-tr-xl">เวลาที่ส่ง</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody" class="divide-y divide-concrete-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- แท็บ 2: ตั้งค่า -->
+        <div id="ttab-settings" class="teacher-panel hidden bg-white rounded-2xl shadow-md border border-concrete-200 p-6 space-y-6">
+          <h3 class="text-lg font-bold text-concrete-900 border-b border-concrete-200 pb-3">ตั้งค่าการสอบและระบบป้องกันการโกง</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="cfgDuration" class="block text-sm font-bold text-concrete-800 mb-1.5">เวลาทำข้อสอบ (นาที)</label>
+              <input id="cfgDuration" type="number" min="1" max="240"
+                class="w-full px-4 py-2.5 rounded-xl border border-concrete-300 bg-concrete-50 text-sm font-semibold" />
+            </div>
+
+            <div>
+              <label for="cfgMaxViolations" class="block text-sm font-bold text-concrete-800 mb-1.5">ส่งอัตโนมัติเมื่อละเมิดกฎ (ครั้ง)</label>
+              <input id="cfgMaxViolations" type="number" min="1" max="20"
+                class="w-full px-4 py-2.5 rounded-xl border border-concrete-300 bg-concrete-50 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-concrete-200 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="cfgNewPassword" class="block text-sm font-bold text-concrete-800 mb-1.5">เปลี่ยนรหัสผ่านพอร์ทัลครู (เว้นว่างหากไม่เปลี่ยน)</label>
+              <input id="cfgNewPassword" type="password" placeholder="กรอกรหัสผ่านใหม่"
+                class="w-full px-4 py-2.5 rounded-xl border border-concrete-300 bg-concrete-50 text-sm" />
+            </div>
+
+            <div class="flex flex-col justify-end space-y-2">
+              <label class="flex items-center gap-2.5 text-sm font-medium text-concrete-800 cursor-pointer">
+                <input id="cfgShuffleQ" type="checkbox" class="w-4 h-4 rounded text-safety-600" />
+                <span>สลับลำดับข้อสอบสำหรับผู้สอบแต่ละคน</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-sm font-medium text-concrete-800 cursor-pointer">
+                <input id="cfgShuffleC" type="checkbox" class="w-4 h-4 rounded text-safety-600" />
+                <span>สลับลำดับตัวเลือก (ก-ง) สำหรับผู้สอบแต่ละคน</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button id="btnSaveSettings" type="button"
+              class="px-6 py-2.5 rounded-xl bg-safety-500 hover:bg-safety-600 text-concrete-950 font-bold text-sm shadow transition cursor-pointer">
+              บันทึกการตั้งค่า
+            </button>
+          </div>
+        </div>
+
+        <!-- แท็บ 3: เฉลย 50 ข้อ -->
+        <div id="ttab-answers" class="teacher-panel hidden bg-white rounded-2xl shadow-md border border-concrete-200 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-concrete-200">
+            <div>
+              <h3 class="text-lg font-bold text-concrete-900">เฉลยข้อสอบกลางภาค วิชาเทคนิคคอนกรีต (50 ข้อ)</h3>
+              <p class="text-xs text-concrete-500">รหัสวิชา 20106-2021 พร้อมคำอธิบายย่อรายข้อ (แสดงเฉพาะในพอร์ทัลครู)</p>
+            </div>
+            <input id="answerSearchInput" type="text" placeholder="ค้นหาคำถามหรือเฉลย..."
+              class="px-3.5 py-2 rounded-xl border border-concrete-300 bg-concrete-50 text-xs sm:text-sm w-full sm:w-64 outline-none focus:border-safety-500" />
+          </div>
+
+          <div id="teacherAnswerKeyList" class="space-y-3 max-h-[600px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ส่วนท้าย (Footer) -->
+  <footer class="bg-concrete-900 text-concrete-400 text-xs py-4 px-4 sm:px-6 border-t border-concrete-800 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>ระบบแบบทดสอบออนไลน์ • วิชาเทคนิคคอนกรีต (20106-2021)</span>
+      <span>พร้อมใช้งานบน GitHub Pages / Netlify / เบราว์เซอร์</span>
+    </div>
+  </footer>
+
+  <!-- ==================== โค้ด JavaScript หลัก ==================== -->
+  <script>
+    /**
+     * คลังข้อสอบกลางภาค วิชาเทคนิคคอนกรีต (รหัสวิชา 20106-2021) จำนวน 50 ข้อ
+     */
+    const QUESTIONS_BANK = [
+      {
+        id: 1,
+        q: "คอนกรีตประกอบด้วยส่วนประกอบกี่ส่วน",
+        choices: { ก: "1 ส่วน", ข: "2 ส่วน", ค: "3 ส่วน", ง: "4 ส่วน" },
+        ans: "ข",
+        reason: "คอนกรีตประกอบด้วย 2 ส่วนหลัก คือ วัสดุประสาน (ซีเมนต์เพสต์) และวัสดุผสม (มวลรวมละเอียดและหยาบ)"
+      },
+      {
+        id: 2,
+        q: "ข้อใดคือส่วนประกอบของคอนกรีต",
+        choices: {
+          ก: "ปูนซีเมนต์ น้ำ",
+          ข: "วัสดุประสาน วัสดุผสม",
+          ค: "ปูนซีเมนต์ น้ำ วัสดุประสาน",
+          ง: "ปูนซีเมนต์ น้ำ วัสดุประสาน วัสดุผสม"
+        },
+        ans: "ข",
+        reason: "ส่วนประกอบหลักของคอนกรีตคือวัสดุประสานและวัสดุผสม (มวลรวม)"
+      },
+      {
+        id: 3,
+        q: "คอนกรีตถูกค้นพบในยุคใด",
+        choices: { ก: "ยุคหิน", ข: "ยุคโบราณ", ค: "ยุคดึกดำบรรพ์", ง: "ยุคกลาง" },
+        ans: "ข",
+        reason: "วัสดุคล้ายคอนกรีตถูกค้นพบและนำมาใช้มาตั้งแต่ยุคโบราณ เช่น อียิปต์ กรีก และโรมัน"
+      },
+      {
+        id: 4,
+        q: "ข้อใดคือส่วนประกอบของซีเมนต์เพสต์",
+        choices: {
+          ก: "ปูนซีเมนต์ผสมกับน้ำ",
+          ข: "ปูนซีเมนต์ผสมกับทราย",
+          ค: "ปูนซีเมนต์ผสมกับหิน",
+          ง: "ปูนซีเมนต์ผสมกับน้ำและน้ำยาผสมคอนกรีต"
+        },
+        ans: "ก",
+        reason: "ซีเมนต์เพสต์ (Cement Paste) คือ ปูนซีเมนต์ผสมกับน้ำ"
+      },
+      {
+        id: 5,
+        q: "ข้อใดคือซีเมนต์เพสต์ผสมกับทราย",
+        choices: { ก: "มอร์ตาร์", ข: "ซีเมนต์เพสต์", ค: "คอนกรีต", ง: "ปูนซีเมนต์" },
+        ans: "ก",
+        reason: "มอร์ตาร์ (Mortar) เกิดจากซีเมนต์เพสต์ (ปูนซีเมนต์ + น้ำ) ผสมกับทราย (มวลรวมละเอียด)"
+      },
+      {
+        id: 6,
+        q: "ข้อใดคือส่วนผสมของคอนกรีต",
+        choices: {
+          ก: "ซีเมนต์เพสต์ผสมกับน้ำ",
+          ข: "ซีเมนต์เพสต์ผสมกับทราย",
+          ค: "มอร์ตาร์ผสมกับหินกรวด",
+          ง: "มอร์ตาร์ผสมกับทราย"
+        },
+        ans: "ค",
+        reason: "คอนกรีตคือมอร์ตาร์ (ซีเมนต์เพสต์ + ทราย) ผสมกับหินหรือกรวด (มวลรวมหยาบ)"
+      },
+      {
+        id: 7,
+        q: "ไฮเดรชันเกิดจากการทำปฏิกิริยาในข้อใด",
+        choices: { ก: "น้ำกับปูนซีเมนต์", ข: "ปูนกับหิน", ค: "น้ำกับคอนกรีต", ง: "ทรายกับน้ำ" },
+        ans: "ก",
+        reason: "ปฏิกิริยาไฮเดรชัน (Hydration) คือปฏิกิริยาทางเคมีระหว่างน้ำกับปูนซีเมนต์ทำให้เกิดการแข็งตัว"
+      },
+      {
+        id: 8,
+        q: "“W/C Ratio” มีความหมายตรงกับข้อใด",
+        choices: {
+          ก: "อัตราส่วนหินต่อทราย",
+          ข: "อัตราส่วนน้ำต่อทราย",
+          ค: "อัตราส่วนน้ำต่อปูนซีเมนต์",
+          ง: "การผสมปูนซีเมนต์ทำคอนกรีตเสริมเหล็ก"
+        },
+        ans: "ค",
+        reason: "W/C Ratio ย่อมาจาก Water-Cement Ratio คือ อัตราส่วนโดยน้ำหนักของน้ำต่อปูนซีเมนต์"
+      },
+      {
+        id: 9,
+        q: "ข้อใดไม่ใช่มวลรวมผสมในคอนกรีต",
+        choices: { ก: "ซีเมนต์เพสต์", ข: "หินหรือกรวด", ค: "ทราย", ง: "สารผสมเพิ่มคอนกรีต" },
+        ans: "ก",
+        reason: "ซีเมนต์เพสต์เป็นวัสดุประสาน ไม่ใช่มวลรวม (หิน/กรวด และทรายเป็นมวลรวม)"
+      },
+      {
+        id: 10,
+        q: "โรงงานที่ผลิตปูนซีเมนต์แห่งแรกของประเทศไทยคือข้อใด",
+        choices: {
+          ก: "บริษัทปูนซีเมนต์นครหลวง จำกัด (มหาชน)",
+          ข: "บริษัทปูนซิเมนต์ไทย จำกัด (มหาชน)",
+          ค: "บริษัทปูนทีพีไอ โพลีน จำกัด (มหาชน)",
+          ง: "บริษัทปูนซีเมนต์ตราเสือ จำกัด"
+        },
+        ans: "ข",
+        reason: "โรงงานปูนซีเมนต์แห่งแรกของไทยคือ บริษัทปูนซิเมนต์ไทย จำกัด (มหาชน) ที่บางซื่อ"
+      },
+      {
+        id: 11,
+        q: "ปูนซีเมนต์มีความหมายตามข้อใด",
+        choices: { ก: "น้ำปูนขาว", ข: "ดินเหนียวผสมกับน้ำ", ค: "ผงผสมปูนขาวกับน้ำ", ง: "วัตถุที่แข็งเมื่อผสมกับน้ำ" },
+        ans: "ง",
+        reason: "ปูนซีเมนต์เป็นวัสดุประสานที่ทำปฏิกิริยากับน้ำแล้วเกิดการยึดเกาะและแข็งตัวได้แม้ใต้น้ำ"
+      },
+      {
+        id: 12,
+        q: "ปูนซีเมนต์ที่ถูกค้นพบครั้งแรกมีสีเหมือนกับวัสดุใดที่ใช้ในการก่อสร้าง",
+        choices: { ก: "หิน", ข: "ดินดาน", ค: "ทราย", ง: "ยิปซัม" },
+        ans: "ก",
+        reason: "ปูนซีเมนต์ปอร์ตแลนด์ที่ถูกค้นพบมีสีคล้ายหินธรรมชาติบนเกาะพอร์ตแลนด์"
+      },
+      {
+        id: 13,
+        q: "ประเทศไทยมีการผลิตปูนซีเมนต์ปอร์ตแลนด์ ในปี พ.ศ. ใด",
+        choices: { ก: "พ.ศ. 2425", ข: "พ.ศ. 2456", ค: "พ.ศ. 2398", ง: "พ.ศ. 2414" },
+        ans: "ข",
+        reason: "ประเทศไทยเริ่มผลิตปูนซีเมนต์ปอร์ตแลนด์ในปี พ.ศ. 2456"
+      },
+      {
+        id: 14,
+        q: "ข้อใดคือการแบ่งประเภทของปูนซีเมนต์ที่ถูกต้องที่สุด",
+        choices: {
+          ก: "แบ่งตามสีเนื้อปูนซีเมนต์",
+          ข: "แบ่งเป็นชนิดไม่กระจายกักฟองอากาศ",
+          ค: "แบ่งตามลักษณะการเติมสารกระจายกักฟองอากาศ",
+          ง: "ข้อ ก และ ค"
+        },
+        ans: "ง",
+        reason: "การแบ่งประเภทปูนซีเมนต์สามารถแบ่งได้ทั้งตามสีเนื้อปูนและตามลักษณะการเติมสารกระจายกักฟองอากาศ"
+      },
+      {
+        id: 15,
+        q: "ปูนซีเมนต์ปอร์ตแลนด์แบ่งได้กี่ประเภท",
+        choices: { ก: "4 ประเภท", ข: "5 ประเภท", ค: "2 ประเภท", ง: "3 ประเภท" },
+        ans: "ข",
+        reason: "ปูนซีเมนต์ปอร์ตแลนด์ตามมาตรฐาน ASTM แบ่งเป็น 5 ประเภท (Type I – Type V)"
+      },
+      {
+        id: 16,
+        q: "ปูนซีเมนต์ปอร์ตแลนด์แบ่งได้ตามข้อใด",
+        choices: {
+          ก: "ปูนซีเมนต์ปอร์ตแลนด์ธรรมดา ปูนซีเมนต์ปอร์ตแลนด์ดัดแปลง ปูนซีเมนต์ปอร์ตแลนด์แข็งตัวเร็ว และให้กำลังต่ำ ปูนซีเมนต์ปอร์ตแลนด์เกิดความร้อนต่ำ ปูนซีเมนต์ปอร์ตแลนด์ทนซัลเฟตได้สูง",
+          ข: "ปูนซีเมนต์ปอร์ตแลนด์ธรรมดา ปูนซีเมนต์ปอร์ตแลนด์ดัดแปลง ปูนซีเมนต์ปอร์ตแลนด์แข็งตัวเร็ว และความแข็งสูง ปูนซีเมนต์ปอร์ตแลนด์เกิดความร้อนสูง ปูนซีเมนต์ปอร์ตแลนด์ทนซัลเฟตได้สูง",
+          ค: "ปูนซีเมนต์ปอร์ตแลนด์ธรรมดา ปูนซีเมนต์ปอร์ตแลนด์ดัดแปลง ปูนซีเมนต์ปอร์ตแลนด์ความแข็งแรงสูงโดยเร็วปูนซีเมนต์ปอร์ตแลนด์เกิดความร้อนต่ำ ปูนซีเมนต์ปอร์ตแลนด์ทนซัลเฟตได้สูง",
+          ง: "ปูนซีเมนต์ปอร์ตแลนด์ธรรมดา ปูนซีเมนต์ปอร์ตแลนด์ดัดแปลง ปูนซีเมนต์ปอร์ตแลนด์แข็งตัวเร็ว และให้กำลังสูง ปูนซีเมนต์ปอร์ตแลนด์เกิดความร้อนสูง ปูนซีเมนต์ปอร์ตแลนด์ทนซัลเฟตได้สูง"
+        },
+        ans: "ค",
+        reason: "5 ประเภท ได้แก่ ธรรมดา (1) ดัดแปลง (2) แข็งแรงสูงโดยเร็ว (3) เกิดความร้อนต่ำ (4) ทนซัลเฟตสูง (5)"
+      },
+      {
+        id: 17,
+        q: "ปูนซีเมนต์สำเร็จรูปแบ่งได้กี่ชนิด",
+        choices: { ก: "4 ชนิด", ข: "5 ชนิด", ค: "2 ชนิด", ง: "3 ชนิด" },
+        ans: "ง",
+        reason: "ปูนซีเมนต์สำเร็จรูปนิยมแบ่งออกเป็น 3 ชนิดหลักตามลักษณะการใช้งาน"
+      },
+      {
+        id: 18,
+        q: "ข้อใดคือปูนฉาบ",
+        choices: {
+          ก: "ปูนฉาบทนความร้อน ปูนฉาบชนิดพิเศษ",
+          ข: "ปูนฉาบละเอียด ปูนฉาบทั่วไป",
+          ค: "ปูนฉาบแข็งตัวเร็ว ปูนฉาบอเนกประสงค์",
+          ง: "ปูนฉาบแดง ปูนฉาบเขียว"
+        },
+        ans: "ข",
+        reason: "ปูนฉาบแบ่งออกเป็นปูนฉาบทั่วไปและปูนฉาบละเอียด"
+      },
+      {
+        id: 19,
+        q: "ปูนซีเมนต์ปอร์ตแลนด์บรรจุถุงน้ำหนักประมาณเท่าไร",
+        choices: { ก: "40 กิโลกรัม", ข: "50 กิโลกรัม", ค: "20 กิโลกรัม", ง: "30 กิโลกรัม" },
+        ans: "ข",
+        reason: "ปูนซีเมนต์ปอร์ตแลนด์ถุงมาตรฐานมีน้ำหนักประมาณ 50 กิโลกรัมต่อถุง"
+      },
+      {
+        id: 20,
+        q: "ต้องการสร้างบ้านใช้ปูนซีเมนต์ประมาณ 1,000 กิโลกรัม จะซื้อปูนซีเมนต์ชนิดใดจึงจะมีการลงทุนที่ต่ำกว่า",
+        choices: { ก: "ปูนซีเมนต์ผง", ข: "ปูนซีเมนต์สำเร็จรูป", ค: "ปูนซีเมนต์ใหม่", ง: "ปูนซีเมนต์เก่า" },
+        ans: "ก",
+        reason: "เมื่อใช้ปริมาณมาก การซื้อปูนซีเมนต์ผง/ถุงมาผสมเองประหยัดต้นทุนกว่าปูนสำเร็จรูป"
+      },
+      {
+        id: 21,
+        q: "ข้อใดคือคุณสมบัติทางกายภาพของทราย",
+        choices: {
+          ก: "เกิดจากการแตกตัวของหินชั้นและแกรนิต",
+          ข: "ช่วยให้การเกิดรอยโพรงของอากาศน้อยลง",
+          ค: "ผสมกับหินและคอนกรีต",
+          ง: "ร่อนผ่านตะแกรงเบอร์ 4"
+        },
+        ans: "ง",
+        reason: "ตามมาตรฐานมวลรวมละเอียด ทรายคือวัสดุที่ร่อนผ่านตะแกรงเบอร์ 4 (4.75 มม.)"
+      },
+      {
+        id: 22,
+        q: "ข้อใดคือทรายที่มีขนาดเล็กกว่า 1/400 นิ้ว",
+        choices: { ก: "กรวด", ข: "ทรายร่อน", ค: "ตม", ง: "ทรายหยาบ" },
+        ans: "ค",
+        reason: "อนุภาคที่มีขนาดเล็กมากระดับตม/โคลน (Silt/Clay) มีขนาดเล็กกว่า 1/400 นิ้ว"
+      },
+      {
+        id: 23,
+        q: "ข้อใดคือทรายที่มีขนาดโตกว่า 1/12 นิ้ว",
+        choices: { ก: "กรวด", ข: "ทรายร่อน", ค: "ตม", ง: "ทรายหยาบ" },
+        ans: "ก",
+        reason: "อนุภาคที่มีขนาดโตกว่า 1/12 นิ้ว จัดอยู่ในกลุ่มกรวด"
+      },
+      {
+        id: 24,
+        q: "ทรายที่ได้จากแหล่งภายนอกประเทศมีชื่อใด",
+        choices: { ก: "ทรายอะแลสกา", ข: "ทรายออตตาวา", ค: "ทรายมอลโดวา", ง: "ทรายอิลลินอยส์" },
+        ans: "ข",
+        reason: "ทรายออตตาวา (Ottawa Sand) เป็นทรายมาตรฐานที่ใช้ในงานทดสอบทางวิศวกรรม/ห้องทดลอง"
+      },
+      {
+        id: 25,
+        q: "ทรายจากต่างประเทศนำมาใช้ในงานใด",
+        choices: { ก: "ห้องทดลอง", ข: "ผลิตเครื่องรางของขลัง", ค: "ก่อสร้างสถานที่ราชวัง", ง: "ก่อสร้างสิ่งศักดิ์สิทธิ์" },
+        ans: "ก",
+        reason: "ทรายมาตรฐานจากต่างประเทศนิยมใช้ในงานห้องทดลองทดสอบวัสดุและกำลังปูน/คอนกรีต"
+      },
+      {
+        id: 26,
+        q: "ข้อใดคือคุณสมบัติของทรายจากแหล่งผลิตทรายในประเทศ",
+        choices: { ก: "เม็ดทรายโตและหยาบ", ข: "เม็ดทรายละเอียดเบา", ค: "เม็ดทรายเรียวยาว", ง: "เม็ดทรายกลมมน" },
+        ans: "ก",
+        reason: "ทรายจากแหล่งผลิตในประเทศจำนวนมากมีลักษณะเม็ดทรายค่อนข้างโตและหยาบ"
+      },
+      {
+        id: 27,
+        q: "ทรายแม่น้ำมีลักษณะเด่นตามข้อใด",
+        choices: { ก: "สะอาด เม็ดกลม", ข: "มีสิ่งเจอปน เม็ดโต", ค: "สะอาด เป็นแง่", ง: "มีสิ่งเจอปน เป็นแง่" },
+        ans: "ก",
+        reason: "ทรายแม่น้ำถูกกระแสน้ำพัดพาและขัดสี จึงมักสะอาดและมีเม็ดค่อนข้างกลม"
+      },
+      {
+        id: 28,
+        q: "ทรายที่นิยมนำไปใช้ในการทำ ถนน สะพาน คือทรายประเภทใด",
+        choices: { ก: "ทรายละเอียด", ข: "ทรายกลาง", ค: "ทรายขี้เป็ด", ง: "ทรายหยาบ" },
+        ans: "ง",
+        reason: "งานโครงสร้างคอนกรีตที่ต้องการกำลังสูง เช่น ถนน สะพาน นิยมใช้ทรายหยาบ"
+      },
+      {
+        id: 29,
+        q: "ทรายที่นิยมนำมาก่ออิฐคือทรายประเภทใด",
+        choices: { ก: "ทรายละเอียด", ข: "ทรายกลาง", ค: "ทรายขี้เป็ด", ง: "ทรายผสม" },
+        ans: "ก",
+        reason: "งานก่ออิฐและฉาบปูนนิยมใช้ทรายละเอียดเพื่อให้ปูนก่อ/ปูนฉาบเรียบและทำงานง่าย"
+      },
+      {
+        id: 30,
+        q: "ทรายที่มีการซื้อขายใช้หน่วยวัดตามข้อใด",
+        choices: { ก: "ตัน", ข: "กิโลกรัม", ค: "ตารางเมตร", ง: "ลูกบาศก์เมตร" },
+        ans: "ง",
+        reason: "การซื้อขายทรายในงานก่อสร้างทั่วไปนิยมคิดเป็นปริมาตร ลูกบาศก์เมตร (ลบ.ม. หรือ คิว)"
+      },
+      {
+        id: 31,
+        q: "ข้อใดคือลักษณะของหินหรือกรวดที่เกิดจากแม่น้ำ",
+        choices: { ก: "แตกหักง่าย", ข: "เป็นแง่", ค: "กลมมน", ง: "สกปรก" },
+        ans: "ค",
+        reason: "กรวดแม่น้ำถูกกระแสน้ำกัดเซาะกลิ้งไปมา ทำให้ผิวเรียบและมีรูปทรงกลมมน"
+      },
+      {
+        id: 32,
+        q: "หินโม่มีกระบวนการผลิตกี่ขั้นตอน",
+        choices: { ก: "1 ขั้นตอน", ข: "2 ขั้นตอน", ค: "3 ขั้นตอน", ง: "4 ขั้นตอน" },
+        ans: "ค",
+        reason: "กระบวนการผลิตหินโม่มี 3 ขั้นตอนหลัก"
+      },
+      {
+        id: 33,
+        q: "หินรองพื้นมีขนาดความโตประมาณเท่าไร",
+        choices: { ก: "0.5–1 นิ้ว", ข: "1–200 นิ้ว", ค: "4–200 นิ้ว", ง: "5–300 นิ้ว" },
+        ans: "ค",
+        reason: "หินรองพื้นมีขนาดก้อนใหญ่ประมาณ 4–200 นิ้ว"
+      },
+      {
+        id: 34,
+        q: "หินเกล็ดใช้ในงานก่อสร้างประเภทใด",
+        choices: { ก: "คาน เสา พื้นหลัง", ข: "โครงสร้างทั่วไป", ค: "แนวกันน้ำเซาะ", ง: "คานเอ็น เสาเอ็น" },
+        ans: "ง",
+        reason: "หินเกล็ดมีขนาดเล็ก เหมาะกับชิ้นส่วนขนาดเล็กหรือบาง เช่น คานเอ็น เสาเอ็น"
+      },
+      {
+        id: 35,
+        q: "หินสองใช้ในงานก่อสร้างประเภทใด",
+        choices: { ก: "คาน เสา พื้นหลังที่หนามาก ๆ", ข: "คานเอ็น เสาเอ็น", ค: "แนวกันน้ำเซาะ", ง: "โครงสร้างทั่วไป" },
+        ans: "ง",
+        reason: "หินเบอร์ 2 (หินสอง) นิยมใช้ในงานคอนกรีตโครงสร้างทั่วไป"
+      },
+      {
+        id: 36,
+        q: "หินใหญ่ใช้ในงานก่อสร้างประเภทใด",
+        choices: { ก: "คานเอ็น เสาเอ็น", ข: "คาน เสา พื้นหลัง", ค: "โครงสร้างทั่วไป", ง: "แนวกันน้ำเซาะ" },
+        ans: "ข",
+        reason: "หินใหญ่ใช้ในโครงสร้างขนาดใหญ่หรือหนา เช่น คาน เสา พื้นหลัง"
+      },
+      {
+        id: 37,
+        q: "ข้อใดคือคุณลักษณะของหินที่เหมาะสมในงานคอนกรีต",
+        choices: {
+          ก: "ทำปฏิกิริยากับปูนซีเมนต์",
+          ข: "ทำปฏิกิริยากับน้ำ",
+          ค: "มีขนาดเท่ากันทุกก้อน",
+          ง: "เป็นมวลผสมเฉื่อย"
+        },
+        ans: "ง",
+        reason: "มวลรวมที่ดีควรเป็นมวลผสมเฉื่อย (Inert) ไม่ทำปฏิกิริยาที่เป็นอันตรายกับซีเมนต์หรือน้ำ"
+      },
+      {
+        id: 38,
+        q: "การตรวจสอบคุณภาพของหินแบบดูดซึมควรแช่หินไว้ประมาณเท่าไร",
+        choices: { ก: "6 ชั่วโมง", ข: "12 ชั่วโมง", ค: "24 ชั่วโมง", ง: "36 ชั่วโมง" },
+        ans: "ค",
+        reason: "การทดสอบการดูดซึมน้ำของมวลรวมมาตรฐานจะแช่น้ำไว้เป็นเวลา 24 ชั่วโมง"
+      },
+      {
+        id: 39,
+        q: "การสั่งซื้อหรือจำหน่ายหินใช้หน่วยการวัดตามข้อใด",
+        choices: { ก: "ตัน", ข: "รถ", ค: "ตารางเมตร", ง: "คิว" },
+        ans: "ง",
+        reason: "การซื้อขายหินในงานก่อสร้างนิยมคิดเป็นคิว (ลูกบาศก์เมตร)"
+      },
+      {
+        id: 40,
+        q: "ข้อใดคือประเภทของหินในท้องตลาด",
+        choices: {
+          ก: "หินกรวด หินโม่",
+          ข: "หินย่อย หินรองพื้นถนน หินฝุ่น",
+          ค: "หินลูกรัง หินคลุก หินก่อสร้าง หินกรวด",
+          ง: "หินอัคนี หินตะกอน หินแปร"
+        },
+        ans: "ค",
+        reason: "ในท้องตลาดวัสดุก่อสร้างแบ่งเป็น หินลูกรัง หินคลุก หินก่อสร้าง และหินกรวด"
+      },
+      {
+        id: 41,
+        q: "ข้อใดไม่ใช่หน้าที่ของน้ำในการผสมคอนกรีต",
+        choices: {
+          ก: "เพื่อให้เกิดปฏิกิริยาไฮเดรชัน",
+          ข: "ใช้บ่มคอนกรีตให้มีกำลังเพิ่ม",
+          ค: "ใช้ล้างมวลรวมที่สกปรก",
+          ง: "ยืดอายุของคอนกรีต"
+        },
+        ans: "ง",
+        reason: "น้ำทำปฏิกิริยาไฮเดรชัน ช่วยให้เทง่ายและใช้บ่มได้ แต่ไม่ได้มีหน้าที่โดยตรงในการยืดอายุคอนกรีต"
+      },
+      {
+        id: 42,
+        q: "น้ำที่ผสมคอนกรีตมีคุณสมบัติพื้นฐานตามข้อใด",
+        choices: { ก: "น้ำกรอง", ข: "น้ำกลั่น", ค: "น้ำดื่มได้ปกติ", ง: "น้ำผ่านการลดความเป็นกรดเป็นด่างแล้ว" },
+        ans: "ค",
+        reason: "หลักการทั่วไปคือ น้ำที่ดื่มได้ปกติและปราศจากสิ่งเจือปนที่เป็นอันตรายสามารถใช้ผสมคอนกรีตได้"
+      },
+      {
+        id: 43,
+        q: "ข้อใดคือข้อเสียของการใช้น้ำปริมาณมากกว่าปกติผสมคอนกรีต",
+        choices: { ก: "กำลังอัดลดลง", ข: "กำลังอัดดี", ค: "เทลงแบบยาก", ง: "แห้งช้า" },
+        ans: "ก",
+        reason: "การเติมน้ำมากเกินไปทำให้ W/C สูงขึ้น เกิดรูพรุนในเนื้อคอนกรีต และกำลังอัดลดลง"
+      },
+      {
+        id: 44,
+        q: "สิ่งเจือปนในน้ำทำให้คอนกรีตมีลักษณะตามข้อใด",
+        choices: {
+          ก: "คอนกรีตเกิดการหดตัวมากกว่าปกติ",
+          ข: "เวลาในการก่อตัวเร็วขึ้น",
+          ค: "คอนกรีตเกิดการหดตัวน้อยกว่าปกติ",
+          ง: "คอนกรีตมีการแข็งตัวในเนื้อคอนกรีตเร็วขึ้น"
+        },
+        ans: "ก",
+        reason: "สิ่งเจือปนในน้ำผสมอาจรบกวนการก่อตัวและทำให้คอนกรีตหดตัวมากกว่าปกติ"
+      },
+      {
+        id: 45,
+        q: "ตะกอนที่ผสมในคอนกรีตเกิน 2,000 ส่วนต่อล้าน ทำให้เกิดผลตามข้อใด",
+        choices: {
+          ก: "การหดตัวของคอนกรีตลดลง",
+          ข: "ไม่เกิดขี้เกลือกับคอนกรีต",
+          ค: "การหดตัวของคอนกรีตเพิ่มขึ้น",
+          ง: "ใช้ปริมาณน้ำในการผสมลดลง"
+        },
+        ans: "ค",
+        reason: "ตะกอนละเอียดในปริมาณสูงเกินเกณฑ์ทำให้ต้องการน้ำเพิ่มและคอนกรีตหดตัวมากขึ้น"
+      },
+      {
+        id: 46,
+        q: "ปริมาณน้ำที่นำมาทดสอบคุณสมบัติต้องมีปริมาณเท่าไร",
+        choices: { ก: "2 ลิตร", ข: "3 ลิตร", ค: "5 ลิตร", ง: "10 ลิตร" },
+        ans: "ค",
+        reason: "ปริมาณตัวอย่างน้ำที่เตรียมสำหรับส่งทดสอบคุณสมบัติคือ 5 ลิตร"
+      },
+      {
+        id: 47,
+        q: "ค่าเฉลี่ยของกำลังอัดของตัวอย่างที่ใช้น้ำนำมาทดสอบต้องมีค่าเท่าไร",
+        choices: { ก: "80%", ข: "90%", ค: "95%", ง: "97%" },
+        ans: "ข",
+        reason: "ตามเกณฑ์การทดสอบคุณภาพน้ำผสมคอนกรีต กำลังอัดเฉลี่ยของตัวอย่างต้องไม่น้อยกว่า 90%"
+      },
+      {
+        id: 48,
+        q: "การบ่มคอนกรีตมีความหมายตามข้อใด",
+        choices: {
+          ก: "ป้องกันการสูญเสียของน้ำในคอนกรีต",
+          ข: "ป้องกันหน้าคอนกรีตจากการกระแทก",
+          ค: "การทำคอนกรีตให้แข็งตัวเร็ว",
+          ง: "เพื่อให้คอนกรีตผสมได้ง่าย"
+        },
+        ans: "ก",
+        reason: "การบ่มคอนกรีตคือการรักษาความชื้นเพื่อป้องกันการระเหยสูญเสียน้ำ ให้ปฏิกิริยาไฮเดรชันดำเนินต่อไปได้เต็มที่"
+      },
+      {
+        id: 49,
+        q: "สารเคมีที่ทำให้หน้าคอนกรีตเกิดคราบรอยเปื้อนมีปัญหาต่อการทาสีคือข้อใด",
+        choices: { ก: "สารประกอบคลอไรด์", ข: "สารประกอบซัลเฟต", ค: "สารประกอบธาตุเหล็ก", ง: "สารประกอบยิปซัม" },
+        ans: "ค",
+        reason: "สารประกอบธาตุเหล็กทำให้เกิดคราบสนิม/รอยเปื้อนบนผิวคอนกรีตและส่งผลต่อการทาสี"
+      },
+      {
+        id: 50,
+        q: "งานคอนกรีตตามข้อใดไม่ควรนำน้ำทะเลมาผสม",
+        choices: { ก: "คอนกรีตอัดแรง", ข: "คอนกรีตเทคาน", ค: "คอนกรีตงานหล่อ", ง: "คอนกรีตในเขตหนาว" },
+        ans: "ก",
+        reason: "ห้ามใช้น้ำทะเลผสมคอนกรีตอัดแรงและคอนกรีตเสริมเหล็ก เพราะเกลือคลอไรด์ทำให้เหล็กเสริมเกิดสนิมกัดกร่อน"
+      }
+    ];
+
+    // ค่าเริ่มต้นการตั้งค่าการสอบ
+    const DEFAULT_SETTINGS = {
+      durationMinutes: 60,
+      maxViolations: 3,
+      shuffleQuestions: true,
+      shuffleChoices: true,
+      teacherPasswordHash: '20106'
+    };
+
+    const STORAGE_KEYS = {
+      SETTINGS: 'concrete_midterm_20106_settings_v1',
+      RESULTS: 'concrete_midterm_20106_results_v1'
+    };
+
+    // สถานะหลักของแอปพลิเคชัน
+    const appState = {
+      settings: { ...DEFAULT_SETTINGS },
+      results: [],
+      examSession: null,
+      timerInterval: null,
+      teacherAuthenticated: false,
+      currentRoute: 'exam' // 'exam' | 'teacher'
+    };
+
+    function loadSavedData() {
+      try {
+        const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (rawSettings) {
+          appState.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) };
+        }
+      } catch (err) {
+        appState.settings = { ...DEFAULT_SETTINGS };
+      }
+
+      try {
+        const rawResults = localStorage.getItem(STORAGE_KEYS.RESULTS);
+        if (rawResults) {
+          const parsed = JSON.parse(rawResults);
+          if (Array.isArray(parsed)) {
+            appState.results = parsed;
+          }
+        }
+      } catch (err) {
+        appState.results = [];
+      }
+    }
+
+    function saveSettingsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
+      } catch (err) {
+        // ข้ามหากเบราว์เซอร์จำกัดพื้นที่จัดเก็บ
+      }
+    }
+
+    function saveResultsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(appState.results));
+      } catch (err) {
+        // ข้ามหากเบราว์เซอร์จำกัดพื้นที่จัดเก็บ
+      }
+    }
+
+    // ==================== ฟังก์ชัน Toast และ Modal ====================
+    function showToast(message, type = 'warning') {
+      const container = document.getElementById('toastContainer');
+      const colorMap = {
+        warning: 'bg-amber-900 text-amber-50 border-amber-500',
+        danger: 'bg-rose-900 text-rose-50 border-rose-500',
+        success: 'bg-emerald-900 text-emerald-50 border-emerald-500',
+        info: 'bg-concrete-900 text-white border-safety-500'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto border-l-4 rounded-xl px-4 py-3 shadow-xl text-xs sm:text-sm font-medium transition-all ${colorMap[type] || colorMap.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 250);
+      }, 3600);
+    }
+
+    function openModal({ title, message, type = 'warning', confirmText = 'ตกลง', cancelText = null, onConfirm = null }) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const titleEl = document.getElementById('modalTitle');
+      const msgEl = document.getElementById('modalMessage');
+      const iconEl = document.getElementById('modalIcon');
+      const actionsEl = document.getElementById('modalActions');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+
+      if (type === 'danger') {
+        iconEl.className = 'w-10 h-10 rounded-xl bg-rose-500/15 text-rose-600 flex items-center justify-center shrink-0 font-bold text-lg';
+        iconEl.textContent = '!';
+      } else if (type === 'success') {
+        iconEl.className = 'w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0 font-bold text-lg';
+        iconEl.textContent = '✓';
+      } else {
+        iconEl.className = 'w-10 h-10 rounded-xl bg-safety-500/15 text-safety-600 flex items-center justify-center shrink-0 font-bold text-lg';
+        iconEl.textContent = 'i';
+      }
+
+      actionsEl.innerHTML = '';
+
+      if (cancelText) {
+        const btnCancel = document.createElement('button');
+        btnCancel.type = 'button';
+        btnCancel.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-concrete-100 hover:bg-concrete-200 text-concrete-700 cursor-pointer';
+        btnCancel.textContent = cancelText;
+        btnCancel.addEventListener('click', closeModal);
+        actionsEl.appendChild(btnCancel);
+      }
+
+      const btnConfirm = document.createElement('button');
+      btnConfirm.type = 'button';
+      btnConfirm.className = type === 'danger'
+        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer'
+        : 'px-4 py-2 rounded-xl text-sm font-bold bg-safety-500 hover:bg-safety-600 text-concrete-950 cursor-pointer';
+      btnConfirm.textContent = confirmText;
+      btnConfirm.addEventListener('click', () => {
+        closeModal();
+        if (typeof onConfirm === 'function') onConfirm();
+      });
+      actionsEl.appendChild(btnConfirm);
+
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    // ==================== ระบบ URL Hash Routing (#exam และ #teacher) ====================
+    function getCleanBaseUrl() {
+      const loc = window.location;
+      const protocol = loc.protocol && loc.protocol !== 'about:' ? loc.protocol : 'https:';
+      const host = loc.host || '';
+      const pathname = loc.pathname || '/';
+      if (!host) {
+        return pathname.startsWith('file://') ? pathname : `file://${pathname}`;
+      }
+      return `${protocol}//${host}${pathname}`;
+    }
+
+    function buildShareUrl(hashPath) {
+      const normalized = hashPath === 'teacher' ? 'teacher' : 'exam';
+      return `${getCleanBaseUrl()}#${normalized}`;
+    }
+
+    function updateShareLinkInputs() {
+      const studentInput = document.getElementById('shareStudentLinkInput');
+      const teacherInput = document.getElementById('shareTeacherLinkInput');
+      if (studentInput) studentInput.value = buildShareUrl('exam');
+      if (teacherInput) teacherInput.value = buildShareUrl('teacher');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกลิงก์อัตโนมัติได้ กรุณาคัดลอกจากช่องข้อความ', 'warning');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function navigateToHash(hashPath) {
+      const normalized = hashPath === 'teacher' ? 'teacher' : 'exam';
+      if (window.location.hash !== `#${normalized}`) {
+        window.location.hash = `#${normalized}`;
+      } else {
+        handleHashRoute();
+      }
+    }
+
+    function handleHashRoute() {
+      const rawHash = (window.location.hash || '#exam').replace(/^#/, '').toLowerCase();
+      const targetRoute = rawHash === 'teacher' ? 'teacher' : 'exam';
+
+      // ห้ามสลับไปพอร์ทัลครูขณะกำลังทำข้อสอบ
+      if (appState.examSession && !appState.examSession.submitted && targetRoute === 'teacher') {
+        showToast('กำลังทำข้อสอบอยู่ ไม่สามารถเปิดพอร์ทัลครูได้จนกว่าจะส่งข้อสอบ', 'warning');
+        if (window.location.hash !== '#exam') {
+          window.location.hash = '#exam';
+        }
+        return;
+      }
+
+      appState.currentRoute = targetRoute;
+      updateShareLinkInputs();
+
+      if (targetRoute === 'teacher') {
+        switchView('viewTeacher');
+        if (appState.teacherAuthenticated) {
+          showTeacherDashboard();
+        } else {
+          document.getElementById('teacherLoginCard').classList.remove('hidden');
+          document.getElementById('teacherDashboard').classList.add('hidden');
+          document.getElementById('teacherPassInput').value = '';
+          document.getElementById('errTeacherPass').classList.add('hidden');
+        }
+      } else {
+        if (appState.examSession && !appState.examSession.submitted) {
+          switchView('viewExam');
+        } else if (appState.examSession && appState.examSession.submitted) {
+          switchView('viewReceipt');
+        } else {
+          switchView('viewRegister');
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashRoute);
+
+    // ==================== การสลับหน้าจอ (View Router) ====================
+    function switchView(viewName) {
+      const views = ['viewRegister', 'viewExam', 'viewReceipt', 'viewTeacher'];
+      views.forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewName);
+      });
+
+      const headerStats = document.getElementById('headerExamStats');
+      const statusBadge = document.getElementById('statusBadge');
+      const btnOpenTeacher = document.getElementById('btnOpenTeacher');
+      const btnGoStudentExam = document.getElementById('btnGoStudentExam');
+
+      if (viewName === 'viewExam') {
+        headerStats.classList.remove('hidden');
+        headerStats.classList.add('flex');
+        statusBadge.textContent = 'กำลังทำข้อสอบ';
+        statusBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded-md bg-safety-500 text-concrete-950';
+        btnOpenTeacher.classList.add('hidden');
+        btnGoStudentExam.classList.add('hidden');
+      } else {
+        headerStats.classList.add('hidden');
+        headerStats.classList.remove('flex');
+        btnOpenTeacher.classList.remove('hidden');
+        btnGoStudentExam.classList.remove('hidden');
+
+        if (viewName === 'viewRegister') {
+          statusBadge.textContent = 'พร้อมใช้งาน (#exam)';
+          statusBadge.className = 'text-xs font-medium px-2 py-0.5 rounded-md bg-concrete-800 text-concrete-300';
+          refreshRegisterInfo();
+        } else if (viewName === 'viewReceipt') {
+          statusBadge.textContent = 'ส่งคำตอบแล้ว';
+          statusBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300';
+        } else if (viewName === 'viewTeacher') {
+          statusBadge.textContent = 'พอร์ทัลครู (#teacher)';
+          statusBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300';
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function refreshRegisterInfo() {
+      document.getElementById('regTimeInfo').textContent = `${appState.settings.durationMinutes} นาที`;
+      document.getElementById('regViolationInfo').textContent = `ละเมิด ${appState.settings.maxViolations} ครั้ง`;
+    }
+
+    // ==================== ฟังก์ชันสุ่มสลับลำดับ (Fisher-Yates) ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildStudentExamItems() {
+      const baseQuestions = appState.settings.shuffleQuestions
+        ? shuffleArray(QUESTIONS_BANK)
+        : [...QUESTIONS_BANK];
+
+      const displayLetters = ['ก', 'ข', 'ค', 'ง'];
+
+      return baseQuestions.map((qItem, idx) => {
+        const originalKeys = ['ก', 'ข', 'ค', 'ง'];
+        const orderedOriginalKeys = appState.settings.shuffleChoices
+          ? shuffleArray(originalKeys)
+          : originalKeys;
+
+        const choiceMap = {};
+        const renderedChoices = orderedOriginalKeys.map((origKey, cIdx) => {
+          const dispKey = displayLetters[cIdx];
+          choiceMap[dispKey] = origKey;
+          return {
+            dispKey,
+            origKey,
+            text: qItem.choices[origKey]
+          };
+        });
+
+        return {
+          orderIndex: idx,
+          questionId: qItem.id,
+          questionText: qItem.q,
+          correctOriginalKey: qItem.ans,
+          reason: qItem.reason,
+          renderedChoices,
+          choiceMap,
+          selectedDispKey: null,
+          flagged: false
+        };
+      });
+    }
+
+    // ==================== ระบบลงทะเบียนและเริ่มทำข้อสอบ ====================
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('studentName');
+      const idInput = document.getElementById('studentId');
+      const roomInput = document.getElementById('studentRoom');
+      const acceptRules = document.getElementById('acceptRules');
+
+      const nameVal = nameInput.value.trim();
+      const idVal = idInput.value.trim();
+      const roomVal = roomInput.value.trim();
+
+      document.getElementById('errName').classList.toggle('hidden', Boolean(nameVal));
+      document.getElementById('errId').classList.toggle('hidden', Boolean(idVal));
+      document.getElementById('errRoom').classList.toggle('hidden', Boolean(roomVal));
+      document.getElementById('errRules').classList.toggle('hidden', acceptRules.checked);
+
+      if (!nameVal || !idVal || !roomVal || !acceptRules.checked) {
+        showToast('กรุณากรอกข้อมูลผู้สอบและยอมรับกติกาให้ครบถ้วน', 'warning');
+        return;
+      }
+
+      startNewExam({
+        name: nameVal,
+        studentId: idVal,
+        room: roomVal
+      });
+    });
+
+    function startNewExam(studentInfo) {
+      const totalSeconds = Math.max(60, Number(appState.settings.durationMinutes || 60) * 60);
+      const items = buildStudentExamItems();
+
+      appState.examSession = {
+        student: studentInfo,
+        items,
+        currentIndex: 0,
+        totalSeconds,
+        remainingSeconds: totalSeconds,
+        violations: 0,
+        violationLogs: [],
+        maxViolations: Number(appState.settings.maxViolations || 3),
+        startedAt: Date.now(),
+        submitted: false,
+        autoSubmittedReason: null
+      };
+
+      document.getElementById('studentAvatar').textContent = studentInfo.name.slice(0, 2);
+      document.getElementById('examStudentInfo').textContent = studentInfo.name;
+      document.getElementById('examStudentMeta').textContent = `รหัส ${studentInfo.studentId} • ห้อง ${studentInfo.room}`;
+
+      switchView('viewExam');
+      renderQuestionNav();
+      renderCurrentQuestion();
+      updateExamSummaryBar();
+      startTimer();
+      requestFullscreenSafely();
+      showToast('เริ่มทำข้อสอบแล้ว ระบบป้องกันการโกงกำลังทำงาน', 'info');
+    }
+
+    // ==================== ตัวจับเวลาถอยหลัง ====================
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+
+      appState.timerInterval = setInterval(() => {
+        const session = appState.examSession;
+        if (!session || session.submitted) {
+          stopTimer();
+          return;
+        }
+
+        session.remainingSeconds -= 1;
+        updateTimerDisplay();
+
+        if (session.remainingSeconds <= 0) {
+          session.remainingSeconds = 0;
+          updateTimerDisplay();
+          finalizeExam('หมดเวลาทำข้อสอบ');
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (appState.timerInterval) {
+        clearInterval(appState.timerInterval);
+        appState.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const session = appState.examSession;
+      if (!session) return;
+      const mins = Math.floor(session.remainingSeconds / 60);
+      const secs = session.remainingSeconds % 60;
+      const timerEl = document.getElementById('timerDisplay');
+      timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      if (session.remainingSeconds <= 180) {
+        timerEl.className = 'text-sm sm:text-base font-bold font-mono text-rose-400 animate-pulse mt-0.5';
+      } else {
+        timerEl.className = 'text-sm sm:text-base font-bold font-mono text-safety-400 mt-0.5';
+      }
+    }
+
+    // ==================== การแสดงคำถามและตรวจคะแนน ====================
+    function isItemCorrect(item) {
+      if (!item.selectedDispKey) return false;
+      const mappedOrig = item.choiceMap[item.selectedDispKey];
+      return mappedOrig === item.correctOriginalKey;
+    }
+
+    function calculateExamMetrics() {
+      const session = appState.examSession;
+      if (!session) return { correct: 0, answered: 0, flagged: 0, total: QUESTIONS_BANK.length };
+
+      let correct = 0;
+      let answered = 0;
+      let flagged = 0;
+
+      for (const item of session.items) {
+        if (item.selectedDispKey) answered += 1;
+        if (item.flagged) flagged += 1;
+        if (isItemCorrect(item)) correct += 1;
+      }
+
+      return { correct, answered, flagged, total: session.items.length };
+    }
+
+    function updateExamSummaryBar() {
+      const session = appState.examSession;
+      if (!session) return;
+
+      const stats = calculateExamMetrics();
+      document.getElementById('answeredCountDisplay').textContent = `${stats.answered} / ${stats.total}`;
+      document.getElementById('flaggedCountDisplay').textContent = `${stats.flagged} ข้อ`;
+
+      const pct = Math.round((stats.answered / stats.total) * 100);
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      const violEl = document.getElementById('violationDisplay');
+      violEl.textContent = `${session.violations} / ${session.maxViolations}`;
+      violEl.className = session.violations > 0
+        ? 'text-sm sm:text-base font-bold font-mono text-rose-400 mt-0.5'
+        : 'text-sm sm:text-base font-bold font-mono text-emerald-400 mt-0.5';
+    }
+
+    function renderCurrentQuestion() {
+      const session = appState.examSession;
+      if (!session) return;
+
+      const item = session.items[session.currentIndex];
+      const total = session.items.length;
+
+      document.getElementById('qOrderBadge').textContent = `ข้อที่ ${session.currentIndex + 1} / ${total}`;
+      document.getElementById('qOriginalBadge').textContent = `ข้อสอบต้นฉบับ #${item.questionId}`;
+      document.getElementById('questionText').textContent = item.questionText;
+
+      const flagBtn = document.getElementById('btnToggleFlag');
+      const flagText = document.getElementById('flagBtnText');
+      if (item.flagged) {
+        flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-concrete-950 border border-amber-500 transition flex items-center gap-1.5 cursor-pointer';
+        flagText.textContent = 'ทำเครื่องหมายแล้ว';
+      } else {
+        flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-concrete-300 text-concrete-700 hover:bg-amber-50 hover:border-amber-400 transition flex items-center gap-1.5 cursor-pointer';
+        flagText.textContent = 'ทำเครื่องหมายทบทวน';
+      }
+
+      const choicesContainer = document.getElementById('choicesContainer');
+      choicesContainer.innerHTML = '';
+
+      item.renderedChoices.forEach((choice) => {
+        const isSelected = item.selectedDispKey === choice.dispKey;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let btnClass = 'w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3.5 cursor-pointer ';
+        if (isSelected) {
+          btnClass += 'border-safety-500 bg-amber-50/90 shadow-xs';
+        } else {
+          btnClass += 'border-concrete-200 bg-white hover:border-concrete-400 hover:bg-concrete-50';
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ${
+            isSelected ? 'bg-safety-500 text-concrete-950' : 'bg-concrete-100 text-concrete-800 border border-concrete-300'
+          }">${choice.dispKey}</span>
+          <span class="text-sm sm:text-base font-medium text-concrete-900 leading-snug">${choice.text}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          item.selectedDispKey = choice.dispKey;
+          renderCurrentQuestion();
+          renderQuestionNav();
+          updateExamSummaryBar();
+        });
+
+        choicesContainer.appendChild(btn);
+      });
+
+      document.getElementById('btnPrevQ').disabled = session.currentIndex === 0;
+      document.getElementById('btnNextQ').disabled = session.currentIndex === total - 1;
+    }
+
+    function renderQuestionNav() {
+      const session = appState.examSession;
+      if (!session) return;
+
+      const grid = document.getElementById('questionNavGrid');
+      grid.innerHTML = '';
+
+      session.items.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        let cls = 'h-8 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer ';
+        if (item.flagged) {
+          cls += 'bg-amber-400 text-concrete-950 ';
+        } else if (item.selectedDispKey) {
+          cls += 'bg-emerald-600 text-white ';
+        } else {
+          cls += 'bg-concrete-100 text-concrete-700 hover:bg-concrete-200 ';
+        }
+
+        if (idx === session.currentIndex) {
+          cls += 'ring-2 ring-concrete-900 ring-offset-1 ';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          session.currentIndex = idx;
+          renderCurrentQuestion();
+          renderQuestionNav();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    document.getElementById('btnPrevQ').addEventListener('click', () => {
+      const session = appState.examSession;
+      if (session && session.currentIndex > 0) {
+        session.currentIndex -= 1;
+        renderCurrentQuestion();
+        renderQuestionNav();
+      }
+    });
+
+    document.getElementById('btnNextQ').addEventListener('click', () => {
+      const session = appState.examSession;
+      if (session && session.currentIndex < session.items.length - 1) {
+        session.currentIndex += 1;
+        renderCurrentQuestion();
+        renderQuestionNav();
+      }
+    });
+
+    document.getElementById('btnToggleFlag').addEventListener('click', () => {
+      const session = appState.examSession;
+      if (!session) return;
+      const item = session.items[session.currentIndex];
+      item.flagged = !item.flagged;
+      renderCurrentQuestion();
+      renderQuestionNav();
+      updateExamSummaryBar();
+    });
+
+    document.getElementById('btnSubmitExam').addEventListener('click', () => {
+      const session = appState.examSession;
+      if (!session || session.submitted) return;
+      const stats = calculateExamMetrics();
+      const unanswered = stats.total - stats.answered;
+      const msg = unanswered > 0
+        ? `คุณยังไม่ได้ตอบอีก ${unanswered} ข้อ (ตอบแล้ว ${stats.answered}/${stats.total} ข้อ) ต้องการยืนยันส่งคำตอบไปยังอาจารย์ผู้สอนใช่หรือไม่?`
+        : `คุณตอบครบทั้ง ${stats.total} ข้อแล้ว ต้องการยืนยันส่งคำตอบไปยังอาจารย์ผู้สอนใช่หรือไม่?`;
+
+      openModal({
+        title: 'ยืนยันการส่งคำตอบ',
+        message: msg,
+        type: 'warning',
+        confirmText: 'ยืนยันส่งคำตอบ',
+        cancelText: 'ทำต่อ',
+        onConfirm: () => finalizeExam(null)
+      });
+    });
+
+    // ==================== ส่งคำตอบ ตรวจคะแนน และแสดงใบยืนยัน (ไม่แสดงคะแนนให้นักเรียน) ====================
+    function finalizeExam(autoReason = null) {
+      const session = appState.examSession;
+      if (!session || session.submitted) return;
+
+      session.submitted = true;
+      session.autoSubmittedReason = autoReason;
+      stopTimer();
+
+      const stats = calculateExamMetrics();
+      const wrongCount = stats.total - stats.correct;
+      const percent = Number(((stats.correct / stats.total) * 100).toFixed(1));
+      const elapsedSeconds = Math.max(0, session.totalSeconds - session.remainingSeconds);
+      const eMins = Math.floor(elapsedSeconds / 60);
+      const eSecs = elapsedSeconds % 60;
+      const timeUsedFormatted = `${String(eMins).padStart(2, '0')}:${String(eSecs).padStart(2, '0')}`;
+      const submittedAtMs = Date.now();
+      const submittedAtStr = new Date(submittedAtMs).toLocaleString('th-TH');
+
+      const record = {
+        id: `EX-${submittedAtMs}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
+        studentId: session.student.studentId,
+        name: session.student.name,
+        room: session.student.room,
+        score: stats.correct,
+        total: stats.total,
+        percent,
+        answeredCount: stats.answered,
+        wrongCount,
+        violations: session.violations,
+        violationLogs: [...session.violationLogs],
+        autoSubmitted: Boolean(autoReason),
+        autoReason: autoReason || '-',
+        timeUsed: timeUsedFormatted,
+        submittedAt: submittedAtStr,
+        submittedAtMs
+      };
+
+      appState.results.unshift(record);
+      saveResultsToStorage();
+
+      const autoBadge = document.getElementById('receiptAutoBadge');
+      autoBadge.classList.toggle('hidden', !autoReason);
+      if (autoReason) {
+        autoBadge.textContent = `ระบบส่งคำตอบอัตโนมัติ: ${autoReason}`;
+      }
+
+      document.getElementById('receiptId').textContent = record.id;
+      document.getElementById('receiptName').textContent = record.name;
+      document.getElementById('receiptStudentId').textContent = record.studentId;
+      document.getElementById('receiptRoom').textContent = record.room;
+      document.getElementById('receiptAnswered').textContent = `${record.answeredCount} / ${record.total} ข้อ`;
+      document.getElementById('receiptTimeUsed').textContent = record.timeUsed;
+      document.getElementById('receiptViolations').textContent = `${record.violations} ครั้ง`;
+      document.getElementById('receiptSubmittedAt').textContent = record.submittedAt;
+      document.getElementById('receiptSyncStatus').textContent = 'บันทึกผลคะแนนสำหรับครูเรียบร้อยแล้ว';
+      document.getElementById('receiptSyncStatus').className = 'font-bold text-emerald-700';
+
+      switchView('viewReceipt');
+    }
+
+    document.getElementById('btnBackToRegister').addEventListener('click', () => {
+      appState.examSession = null;
+      document.getElementById('registerForm').reset();
+      navigateToHash('exam');
+    });
+
+    // ==================== ระบบป้องกันการโกงข้อสอบบนเบราว์เซอร์ ====================
+    function recordViolation(reasonText) {
+      const session = appState.examSession;
+      if (!session || session.submitted) return;
+
+      const timestamp = new Date().toLocaleTimeString('th-TH');
+      session.violations += 1;
+      session.violationLogs.push(`${timestamp}: ${reasonText}`);
+      updateExamSummaryBar();
+
+      if (session.violations >= session.maxViolations) {
+        showToast(`ละเมิดกฎครบ ${session.maxViolations} ครั้ง (${reasonText}) ระบบกำลังส่งคำตอบอัตโนมัติ`, 'danger');
+        finalizeExam(`ละเมิดกฎครบ ${session.maxViolations} ครั้ง (${reasonText})`);
+      } else {
+        openModal({
+          title: `คำเตือนการละเมิดกฎ (${session.violations}/${session.maxViolations})`,
+          message: `ตรวจพบพฤติกรรม: ${reasonText} — ระบบบันทึกประวัติการละเมิดไว้แล้ว หากละเมิดครบ ${session.maxViolations} ครั้ง ระบบจะส่งคำตอบอัตโนมัติทันที`,
+          type: 'danger',
+          confirmText: 'รับทราบและทำข้อสอบต่อ'
+        });
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && appState.examSession && !appState.examSession.submitted) {
+        recordViolation('สลับแท็บหรือซ่อนหน้าต่างเบราว์เซอร์');
+      }
+    });
+
+    let wasFullscreen = false;
+    document.addEventListener('fullscreenchange', () => {
+      const nowFullscreen = Boolean(document.fullscreenElement);
+      if (wasFullscreen && !nowFullscreen && appState.examSession && !appState.examSession.submitted) {
+        recordViolation('ออกจากโหมดเต็มจอระหว่างทำข้อสอบ');
+      }
+      wasFullscreen = nowFullscreen;
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      if (appState.examSession && !appState.examSession.submitted) {
+        e.preventDefault();
+        showToast('ไม่อนุญาตให้คลิกขวาระหว่างทำข้อสอบ', 'warning');
+      }
+    });
+
+    ['copy', 'cut', 'paste'].forEach((evtName) => {
+      document.addEventListener(evtName, (e) => {
+        if (appState.examSession && !appState.examSession.submitted) {
+          e.preventDefault();
+          recordViolation(`พยายาม${evtName === 'copy' ? 'คัดลอก' : evtName === 'cut' ? 'ตัด' : 'วาง'}ข้อความข้อสอบ`);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!appState.examSession || appState.examSession.submitted) return;
+
+      const key = e.key.toLowerCase();
+      const isDevToolsShortcut =
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+        (e.metaKey && e.altKey && ['i', 'j', 'c'].includes(key)) ||
+        ((e.ctrlKey || e.metaKey) && key === 'u');
+
+      if (isDevToolsShortcut) {
+        e.preventDefault();
+        showToast('ปิดการใช้งานปุ่มลัดตรวจสอบโค้ดระหว่างทำข้อสอบ', 'warning');
+      }
+    });
+
+    function requestFullscreenSafely() {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().then(() => {
+            wasFullscreen = true;
+          }).catch(() => {});
+        }
+      } catch (err) {
+        // ข้ามหากเบราว์เซอร์ไม่รองรับ
+      }
+    }
+
+    document.getElementById('btnToggleFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        requestFullscreenSafely();
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // ==================== พอร์ทัลครู / อาจารย์ (#teacher) ====================
+    document.getElementById('btnGoStudentExam').addEventListener('click', () => {
+      navigateToHash('exam');
+    });
+
+    document.getElementById('btnOpenTeacher').addEventListener('click', () => {
+      navigateToHash('teacher');
+    });
+
+    document.getElementById('btnCancelTeacherLogin').addEventListener('click', () => {
+      navigateToHash('exam');
+    });
+
+    document.getElementById('btnCopyStudentLink').addEventListener('click', () => {
+      copyTextFallback(buildShareUrl('exam'), 'คัดลอกลิงก์สอบสำหรับนักเรียน (#exam) เรียบร้อยแล้ว');
+    });
+
+    document.getElementById('btnCopyTeacherLink').addEventListener('click', () => {
+      copyTextFallback(buildShareUrl('teacher'), 'คัดลอกลิงก์สำหรับครูดูคะแนน (#teacher) เรียบร้อยแล้ว');
+    });
+
+    document.getElementById('teacherLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const passVal = document.getElementById('teacherPassInput').value;
+      if (passVal === appState.settings.teacherPasswordHash) {
+        appState.teacherAuthenticated = true;
+        document.getElementById('errTeacherPass').classList.add('hidden');
+        showTeacherDashboard();
+        showToast('เข้าสู่พอร์ทัลครูเรียบร้อยแล้ว', 'success');
+      } else {
+        document.getElementById('errTeacherPass').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btnLogoutTeacher').addEventListener('click', () => {
+      appState.teacherAuthenticated = false;
+      navigateToHash('exam');
+    });
+
+    function syncTeacherSettingsInputs() {
+      document.getElementById('cfgDuration').value = appState.settings.durationMinutes;
+      document.getElementById('cfgMaxViolations').value = appState.settings.maxViolations;
+      document.getElementById('cfgShuffleQ').checked = appState.settings.shuffleQuestions;
+      document.getElementById('cfgShuffleC').checked = appState.settings.shuffleChoices;
+    }
+
+    function showTeacherDashboard() {
+      document.getElementById('teacherLoginCard').classList.add('hidden');
+      document.getElementById('teacherDashboard').classList.remove('hidden');
+
+      updateShareLinkInputs();
+      syncTeacherSettingsInputs();
+      document.getElementById('cfgNewPassword').value = '';
+      renderTeacherSummaryStats();
+      renderTeacherResultsTable();
+      renderTeacherAnswerKey();
+      switchTeacherTab('results');
+    }
+
+    function renderTeacherSummaryStats() {
+      const list = appState.results;
+      const totalStudents = list.length;
+      document.getElementById('sumTotalStudents').textContent = `${totalStudents} คน`;
+      document.getElementById('teacherRecordCount').textContent = totalStudents;
+
+      if (totalStudents === 0) {
+        document.getElementById('sumAvgScore').textContent = '0.0 / 50';
+        document.getElementById('sumMinMaxScore').textContent = '0 / 0';
+        document.getElementById('sumViolatedStudents').textContent = '0 คน';
+        return;
+      }
+
+      const sumScores = list.reduce((acc, item) => acc + (Number(item.score) || 0), 0);
+      const avg = (sumScores / totalStudents).toFixed(1);
+      const maxScore = Math.max(...list.map((i) => Number(i.score) || 0));
+      const minScore = Math.min(...list.map((i) => Number(i.score) || 0));
+      const violatedCount = list.filter((i) => (Number(i.violations) || 0) > 0).length;
+
+      document.getElementById('sumAvgScore').textContent = `${avg} / 50`;
+      document.getElementById('sumMinMaxScore').textContent = `${maxScore} / ${minScore}`;
+      document.getElementById('sumViolatedStudents').textContent = `${violatedCount} คน`;
+    }
+
+    function switchTeacherTab(tabKey) {
+      document.querySelectorAll('.teacher-tab-btn').forEach((btn) => {
+        const active = btn.dataset.ttab === tabKey;
+        btn.className = active
+          ? 'teacher-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-concrete-900 text-white cursor-pointer'
+          : 'teacher-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white hover:bg-concrete-100 text-concrete-800 border border-concrete-200 cursor-pointer';
+      });
+
+      document.querySelectorAll('.teacher-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `ttab-${tabKey}`);
+      });
+    }
+
+    document.querySelectorAll('.teacher-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTeacherTab(btn.dataset.ttab));
+    });
+
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      const duration = Math.max(1, Math.min(240, Number(document.getElementById('cfgDuration').value) || 60));
+      const maxViolations = Math.max(1, Math.min(20, Number(document.getElementById('cfgMaxViolations').value) || 3));
+      const shuffleQuestions = document.getElementById('cfgShuffleQ').checked;
+      const shuffleChoices = document.getElementById('cfgShuffleC').checked;
+      const newPass = document.getElementById('cfgNewPassword').value.trim();
+
+      appState.settings = {
+        durationMinutes: duration,
+        maxViolations,
+        shuffleQuestions,
+        shuffleChoices,
+        teacherPasswordHash: newPass || appState.settings.teacherPasswordHash
+      };
+
+      saveSettingsToStorage();
+      refreshRegisterInfo();
+      document.getElementById('cfgNewPassword').value = '';
+      showToast('บันทึกการตั้งค่าเรียบร้อยแล้ว', 'success');
+    });
+
+    function renderTeacherResultsTable() {
+      const tbody = document.getElementById('resultsTableBody');
+      tbody.innerHTML = '';
+
+      if (appState.results.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-8 text-center text-concrete-500 text-sm">ยังไม่มีข้อมูลผลคะแนนผู้สอบในระบบ</td>
+          </tr>
+        `;
+        return;
+      }
+
+      appState.results.forEach((r, idx) => {
+        const logsText = Array.isArray(r.violationLogs) && r.violationLogs.length > 0
+          ? r.violationLogs.join(' | ')
+          : '-';
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-concrete-50 align-top';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-semibold text-concrete-600">${idx + 1}</td>
+          <td class="py-3 px-3 font-mono font-semibold text-concrete-900">${r.studentId}</td>
+          <td class="py-3 px-3 font-bold text-concrete-900">${r.name}</td>
+          <td class="py-3 px-3 text-concrete-700">${r.room}</td>
+          <td class="py-3 px-3 font-bold text-emerald-700">${r.score}/${r.total} (${r.percent}%)</td>
+          <td class="py-3 px-3 font-mono ${r.violations > 0 ? 'text-rose-600 font-bold' : 'text-concrete-600'}">${r.violations}</td>
+          <td class="py-3 px-3 text-xs text-concrete-600 max-w-xs">${logsText}</td>
+          <td class="py-3 px-3">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${
+              r.autoSubmitted ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'
+            }">${r.autoSubmitted ? 'อัตโนมัติ' : 'ส่งปกติ'}</span>
+          </td>
+          <td class="py-3 px-3 text-xs text-concrete-500 whitespace-nowrap">${r.submittedAt}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      if (appState.results.length === 0) {
+        showToast('ไม่มีข้อมูลผลคะแนนสำหรับส่งออก', 'warning');
+        return;
+      }
+
+      const headers = [
+        'ลำดับ',
+        'รหัสนักศึกษา',
+        'ชื่อ-นามสกุล',
+        'ห้อง/กลุ่มเรียน',
+        'คะแนน',
+        'คะแนนเต็ม',
+        'ร้อยละ',
+        'จำนวนครั้งละเมิดกฎ',
+        'รายละเอียดการละเมิด',
+        'ส่งอัตโนมัติ',
+        'หมายเหตุ',
+        'เวลาที่ใช้',
+        'วันที่ส่ง'
+      ];
+      const rows = appState.results.map((r, i) => [
+        i + 1,
+        r.studentId,
+        r.name,
+        r.room,
+        r.score,
+        r.total,
+        r.percent,
+        r.violations,
+        Array.isArray(r.violationLogs) ? r.violationLogs.join(' | ') : '-',
+        r.autoSubmitted ? 'ใช่' : 'ไม่',
+        r.autoReason,
+        r.timeUsed,
+        r.submittedAt
+      ]);
+
+      const csvContent = '\uFEFF' + [headers, ...rows]
+        .map((row) => row.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `คะแนนสอบกลางภาค_20106-2021_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว', 'success');
+    });
+
+    document.getElementById('btnClearResults').addEventListener('click', () => {
+      openModal({
+        title: 'ยืนยันการล้างประวัติผลคะแนน',
+        message: 'คุณต้องการลบข้อมูลผลคะแนนผู้สอบทั้งหมดใช่หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้',
+        type: 'danger',
+        confirmText: 'ลบทั้งหมด',
+        cancelText: 'ยกเลิก',
+        onConfirm: () => {
+          appState.results = [];
+          saveResultsToStorage();
+          renderTeacherSummaryStats();
+          renderTeacherResultsTable();
+          showToast('ล้างประวัติผลคะแนนเรียบร้อยแล้ว', 'info');
+        }
+      });
+    });
+
+    function renderTeacherAnswerKey(keyword = '') {
+      const container = document.getElementById('teacherAnswerKeyList');
+      const term = keyword.trim().toLowerCase();
+      container.innerHTML = '';
+
+      const matches = QUESTIONS_BANK.filter((item) => {
+        if (!term) return true;
+        const ansText = item.choices[item.ans] || '';
+        return (
+          String(item.id).includes(term) ||
+          item.q.toLowerCase().includes(term) ||
+          ansText.toLowerCase().includes(term) ||
+          item.reason.toLowerCase().includes(term)
+        );
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = '<div class="text-center py-6 text-concrete-500 text-sm">ไม่พบข้อสอบที่ตรงกับคำค้นหา</div>';
+        return;
+      }
+
+      matches.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'p-4 rounded-xl border border-concrete-200 bg-concrete-50/70';
+        div.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-bold text-concrete-900 text-sm">
+              <span class="text-safety-700 mr-1">ข้อ ${item.id}.</span> ${item.q}
+            </p>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">
+              เฉลย: ${item.ans}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-emerald-800 mt-1.5">
+            คำตอบที่ถูก: ${item.ans}. ${item.choices[item.ans]}
+          </p>
+          <p class="text-xs text-concrete-600 mt-1">${item.reason}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById('answerSearchInput').addEventListener('input', (e) => {
+      renderTeacherAnswerKey(e.target.value);
+    });
+
+    // ==================== เริ่มต้นการทำงาน ====================
+    loadSavedData();
+    refreshRegisterInfo();
+    updateShareLinkInputs();
+    handleHashRoute();
+  </script>
+</body>
+</html>
